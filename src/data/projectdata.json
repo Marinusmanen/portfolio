@@ -114,7 +114,8 @@
           "image": "/portfolio/Pics/MM/Rokoko.webp",
           "code": "using UnityEngine;\n\npublic class RokokoAbsoluteRootLock : MonoBehaviour\n{\n    [Header(\"Root Lock Settings\")]\n    [SerializeField] private bool lockRotation = true;\n\n    private Vector3 lockedPosition;\n    private Quaternion lockedRotation;\n\n    void Start()\n    {\n        // Capture the position & rotation of the rig at calibration time\n        lockedPosition = transform.position;\n        lockedRotation = transform.rotation;\n    }\n\n    void LateUpdate()\n    {\n        // FORCE the rig to stay at the calibration spot\n        transform.position = lockedPosition;\n\n        // freeze world rotation so Rokoko cannot rotate the root\n        if (lockRotation)\n            transform.rotation = lockedRotation;\n    }\n\n    // Call this manually after calibration if needed\n    public void RecalibrateRoot()\n    {\n        lockedPosition = transform.position;\n        lockedRotation = transform.rotation;\n    }\n}\n"
         }
-      ]
+      ],
+      "git": "https://github.com/jensmonne/Virtual-Arts-MoCap"
     },
     {
       "id": "control-panel",
@@ -166,6 +167,8 @@
       ],
       "projectRole": "Unity (Hardware) Developer",
       "timeline": "4 weken",
+      "Status": "Niet Speelbaar",
+      "year": "Jaar 2, Kwartaal 3",
       "mechanics": [
         {
           "subtitle": "TitanTube Lighting Integration",
@@ -173,34 +176,37 @@
           "image": "/portfolio/Pics/OASIS/OASIS_Foto5.webp",
           "code": "using UnityEngine;\n\n// TITAN TUBE SCRIPT\npublic class TitanTube : MonoBehaviour\n{\n    [Header(\"Tube Settings\")]\n    public int startChannel = 1;   // DMX startkanaal van deze Tube\n    public int pixelCount = 8;     // Aantal pixels in de Tube\n    public Color tubeColor = Color.red;\n\n    int currentPixel = 0;          // Voor animatie\n\n    public void Init()\n    {\n        // Kan later uitbreiden, nu alleen reset of animatie init\n        currentPixel = 0;\n    }\n\n    //DMX ARRAY\n    public void WritePixelsToDMX(byte[] dmxData)\n    {\n        // Animatie: lopende kleur chase\n        int channel = startChannel + currentPixel * 3;\n\n        if (channel + 2 < dmxData.Length)\n        {\n            dmxData[channel] = (byte)(tubeColor.r * 255);\n            dmxData[channel + 1] = (byte)(tubeColor.g * 255);\n            dmxData[channel + 2] = (byte)(tubeColor.b * 255);\n        }\n\n        // Volgende pixel in animatie\n        currentPixel++;\n        if (currentPixel >= pixelCount)\n            currentPixel = 0;\n    }\n}\n"
         }
-      ]
+      ],
+      "git": "https://github.com/jensmonne/OASIS"
     },
     {
       "id": "platformer",
-      "title": "Replay Platformer",
+      "title": "Fight Beans (Replay Platformer)",
       "tagline": "Een Unity multiplayer platformer game die draait op een Steamdeck en Windows met controller.",
-      "description": "De AR Museum Guide brengt museumtentoonstellingen tot leven door digitale content over fysieke objecten heen te projecteren en transformeert statische kunstwerken in interactieve verhalen. Een Romeins schilderij komt tot leven met animated characters, bij fossielen verschijnen 3D reconstructies.\n\nGebruikers kunnen hun telefoon op kunstwerken richten om extra informatie, 3D modellen en interactieve elementen te zien die historical context bieden op een engaging manier.\n\nDit project introduceerde mij in AR Foundation, image tracking en UI design voor augmented reality waarbij ik leerde werken met verschillende lighting conditions in musea.",
-      "thumbnail": "https://picsum.photos/seed/armuseum/1200/600",
+      "description": "Game Development – Multiplayer Platformer\n\nDeze singleplayer- en multiplayer-platformer draait om een chaotische race naar de finish! Spelers nemen het tegen elkaar op in een uitdagend parcours waarin snelheid, timing en sabotage centraal staan.\n\nTijdens de race kunnen spelers bommen naar elkaar gooien en elkaar punchen om tegenstanders te hinderen en kostbare tijd te laten verliezen. Het doel is simpel: bereik als eerste de finish en win de race!\n\nNaast de multiplayer bevat de game ook een singleplayermodus waarin de speler het opneemt tegen een AI-gestuurde NPC. Deze tegenstander probeert de speler actief te saboteren door bommen te gooien en aanvallen uit te voeren, terwijl hij zelf ook probeert de finish te bereiken.\n\nDe game is ontwikkeld voor Windows en Steam Deck en ondersteunt zowel Xbox 360- als PlayStation 4 DualShock-controllers.\n\nMotion Capture\n\nEen belangrijk onderdeel van de game is de karakteranimatie. Alle animaties zijn zelf opgenomen met een Rokoko Motion Capture Suit. Door deze motion capture-data te gebruiken, hebben de personages een overdreven, wiebelige en onvoorspelbare bewegingsstijl gekregen. Dit zorgt voor een komische gameplay-ervaring, geïnspireerd door games zoals Gang Beasts en Human: Fall Flat.",
+      "thumbnail": "/portfolio/Pics/FB/FB_Gameplay.webp",
       "youtube": "https://www.youtube.com/embed/c5n3d9Jxf0U",
       "screenshots": [
-        "https://picsum.photos/seed/arm1/1200/800",
-        "https://picsum.photos/seed/arm2/1200/800"
+        "https://picsum.photos/seed/armuseum1/600/400",
+        "https://picsum.photos/seed/armuseum2/600/400",
+        "https://picsum.photos/seed/armuseum3/600/400"
       ],
       "tags": [
         "Unity",
         "C#",
-        "Cross",
+        "MoCap Animation",
         "Multiplayer"
       ],
-      "projectRole": "AR Developer",
-      "timeline": "3 weken",
-      "year": "Jaar 4",
+      "projectRole": "Game Developer",
+      "timeline": "8 weken",
+      "year": "Jaar 2, Kwartaal 1",
+      "Status": "Lokaal speelbaar",
       "mechanics": [
         {
-          "subtitle": "Image Tracking System",
-          "description": "Herkent kunstwerken en plaatst AR content op de juiste posities door gebruik te maken van AR Foundation's image tracking. Wanneer een artwork gedetecteerd wordt, spawned het systeem de bijbehorende content - info panels, 3D modellen of video overlays. De content blijft stabiel geanchored zelfs als de camera beweegt.",
-          "image": "https://placehold.co/600x400?text=Image+Tracking",
-          "code": "void OnTrackedImagesChanged(ARTrackedImagesChangedEventArgs args)\n{\n    foreach (var trackedImage in args.added)\n    {\n        string artworkId = trackedImage.referenceImage.name;\n        SpawnARContent(artworkId, trackedImage.transform);\n    }\n}"
+          "subtitle": "Multiplayer Connection Check",
+          "description": "Dit script checked of er twee spelers zijn verbonden via hun gamepads. Het script maakt gebruik van Unity's Input System om de gamepads te detecteren en te koppelen aan de spelers. Zodra beide spelers zijn verbonden, wordt de startknop geactiveerd, waardoor het spel kan beginnen. Het script bevat ook debug-logs om de interacties met de gamepads te volgen, wat handig is voor het oplossen van problemen tijdens de ontwikkeling.",
+          "image": "/portfolio/Pics/FB/FB_MultiplayerMenu.webp",
+          "code": "using TMPro;\nusing UnityEngine;\nusing UnityEngine.InputSystem;\nusing UnityEngine.InputSystem.Controls;\nusing UnityEngine.InputSystem.Users;\n\npublic class MultiPlayerConnection : MonoBehaviour\n{\n    [Header(\"UI Elements\")]\n    public TMP_Text player1StatusText;\n    public TMP_Text player2StatusText;\n    public GameObject startButton;\n    [SerializeField] AudioSource JoinP2;\n\n    private PlayerControls controls1;\n    private PlayerControls controls2;\n\n    private bool player1Joined = false;\n    private bool player2Joined = false;\n\n    public static MultiPlayerConnection Instance { get; private set; }\n\n    private void Awake()\n    {\n        if (Instance != null && Instance != this)\n        {\n            Destroy(this.gameObject);\n        }\n        else\n        {\n            Instance = this;\n        }\n    }\n\n    private void Start()\n    {\n        startButton.SetActive(false);\n        UpdateUI();\n    }\n\n    private void Update()\n    {\n        DebugLogGamepadInteractions();\n        ConnectPlayers();\n    }\n\n    private void DebugLogGamepadInteractions()\n    {\n        var gamepads = Gamepad.all;\n        for (int i = 0; i < gamepads.Count; i++)\n        {\n            var pad = gamepads[i];\n\n            foreach (var control in pad.allControls)\n            {\n                // Digitale buttons\n                if (control is ButtonControl button)\n                {\n                    if (button.wasPressedThisFrame)\n                    {\n                        Debug.Log($\"[InputDebug] Gamepad[{i}] '{pad.displayName}' pressed '{button.name}' (path: {button.path})\");\n\n                        break;\n                    }\n                }\n            }\n        }\n    }\n\n    /// <summary>\n    /// this function takes care of connecting players when they press the start button on their gamepad\n    /// </summary>\n    private void ConnectPlayers()\n    {\n        var gamepads = Gamepad.all;\n\n        //Player 1 Join (Automatically joins with the first connected gamepad)\n        if (!player1Joined && gamepads.Count > 0)\n        {\n            var pad1 = gamepads[0];\n            player1Joined = true;\n\n            controls1 = new PlayerControls();\n            var user1 = InputUser.PerformPairingWithDevice(pad1);\n            user1.AssociateActionsWithUser(controls1);\n\n            controls1.Player.Enable();\n\n            Debug.Log(\"Player 1 joined with \" + pad1.displayName);\n            UpdateUI();\n        }\n\n        //Player 2 join\n        if (!player2Joined && gamepads.Count > 1)\n        {\n            var pad2 = gamepads[1];\n\n            controls2 = new PlayerControls();\n            var user2 = InputUser.PerformPairingWithDevice(pad2);\n            user2.AssociateActionsWithUser(controls2);\n\n            controls2.StartOnly.Enable();\n            //controls2.Player.Disable();\n\n            if (pad2.startButton.wasPressedThisFrame)\n            {\n                player2Joined = true;\n                JoinP2.Play();\n\n                controls2.StartOnly.Disable();\n                controls2.Player.Enable();\n\n                Debug.Log(\"Player 2 joined with \" + pad2.displayName);\n                UpdateUI();\n            }\n        }\n\n        //start button komt in beeldd\n        if (player1Joined && player2Joined)\n        {\n            startButton.SetActive(true);\n        }\n\n        Debug.Log(\"controls1 active maps:\");\n        foreach (var map in controls1.asset.actionMaps)\n        {\n            Debug.Log($\"- {map.name} (enabled: {map.enabled})\");\n        }\n\n        //Debug.Log(\"controls2 active maps:\");\n        //foreach (var map in controls2.asset.actionMaps)\n        //{\n        //    Debug.Log($\"- {map.name} (enabled: {map.enabled})\");\n        //}\n    }\n\n    private void UpdateUI()\n    {\n        player1StatusText.text = player1Joined ? \"Connected\" : \"Waiting...\";\n        player2StatusText.text = player2Joined ? \"Connected\" : \"Waiting...\";\n    }\n}"
         },
         {
           "subtitle": "Interactive 3D Models",
@@ -209,8 +215,7 @@
           "code": "void HandleTouchInput()\n{\n    if (Input.touchCount == 2)\n    {\n        Touch t1 = Input.GetTouch(0);\n        Touch t2 = Input.GetTouch(1);\n\n        float pinchDist = Vector2.Distance(t1.position, t2.position);\n        float scale = pinchDist / initialPinchDist;\n\n        model.localScale = initialScale * scale;\n    }\n}"
         }
       ],
-      "git": "",
-      "itch": "https://fvugt.itch.io/ar-museum"
+      "git": "https://github.com/GLU-CSD/replay-platformer-Rinus124"
     }
   ]
 }

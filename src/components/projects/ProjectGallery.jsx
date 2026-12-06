@@ -65,14 +65,14 @@ export default function ProjectGallery({ project }) {
           )}
 
           {/* IMAGE */}
-          {currentSlide.type === "image" && (
-            <img
-              src={currentSlide.src}
-              alt={`Slide ${currentIndex + 1}`}
-              className="w-full h-full object-cover cursor-pointer transition-transform duration-300 hover:scale-105"
-              onClick={() => window.open(currentSlide.src, "_blank")}
-            />
-          )}
+            {currentSlide.type === "image" && (
+              <img
+                src={currentSlide.src}
+                alt={`Slide ${currentIndex + 1}`}
+                className="w-full h-full object-contain cursor-pointer transition-transform duration-300 hover:scale-105"
+                onClick={() => window.open(currentSlide.src, "_blank")}
+              />
+            )}
         </div>
 
         {/* NAVIGATION */}

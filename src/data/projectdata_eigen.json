@@ -6,6 +6,34 @@
       "tagline": "Een klein test project voor het ontvangen van Motion Capture data via UDP.",
       "description": "Dit project is opgezet om real-time Motion Capture data te ontvangen via UDP en deze data te gebruiken om een 3D model in Unity te animeren. Het systeem maakt gebruik van een eenvoudige UDP listener die data packets opvangt en decodeert naar bruikbare transform informatie voor verschillende lichaamsdelen.\n\nHet doel was om een basisframework te creëren dat later uitgebreid kan worden voor complexere Motion Capture toepassingen, zoals live performances of interactieve ervaringen.\n\nDit project hielp mij de basisprincipes van netwerkcommunicatie in Unity te begrijpen, evenals het werken met real-time data streams, het beoefenen van het bouwen van een C++ executable en het toepassen van deze data op 3D modellen.",
       "thumbnail": "/portfolio//Pics/MMCR/foto1_MMCR.webp",
+      "youtube": "https://www.youtube.com/embed/vThX9T_OOro",
+      "screenshots": [
+        "/portfolio//Pics/MMCR/foto1_MMCR.webp"
+      ],
+      "tags": [
+        "C++",
+        "Software Application",
+        "Data Streaming"
+      ],
+      "projectRole": "Programmeur",
+      "timeline": "-",
+      "Status": "In Ontwikkeling",
+      "mechanics": [
+        {
+          "subtitle": "Movement System",
+          "description": "De speler gebruikt thrust-based movement en smooth rotation, net als klassieke arcade shooters. In plaats van directe positie updates werkt alles met physics forces, wat zorgt voor natuurlijk momentum en inertia. Ook implementeerde ik screen-wrap waarbij je aan de ene kant verdwijnt en aan de andere kant verschijnt.",
+          "image": "https://picsum.photos/seed/e1/1200/800",
+          "code": "void Update()\n{\n    if (Input.GetKey(KeyCode.W))\n        rb.AddForce(transform.up * thrust);\n\n    float rotate = Input.GetAxis(\"Horizontal\");\n    rb.MoveRotation(rb.rotation - rotate * rotateSpeed * Time.deltaTime);\n}"
+        }
+      ]
+    },
+
+        {
+      "id": "PicoConsole",
+      "title": "RetroConsole (Raspberry Pi Pico 2W)",
+      "tagline": "Een klein retro console project dat draait op een Raspberry Pi Pico 2W.",
+      "description": "Dit project is opgezet om real-time Motion Capture data te ontvangen via UDP en deze data te gebruiken om een 3D model in Unity te animeren. Het systeem maakt gebruik van een eenvoudige UDP listener die data packets opvangt en decodeert naar bruikbare transform informatie voor verschillende lichaamsdelen.\n\nHet doel was om een basisframework te creëren dat later uitgebreid kan worden voor complexere Motion Capture toepassingen, zoals live performances of interactieve ervaringen.\n\nDit project hielp mij de basisprincipes van netwerkcommunicatie in Unity te begrijpen, evenals het werken met real-time data streams, het beoefenen van het bouwen van een C++ executable en het toepassen van deze data op 3D modellen.",
+      "thumbnail": "/portfolio//Pics/MMCR/foto1_MMCR.webp",
       "youtube": "",
       "screenshots": [
         "https://picsum.photos/seed/a1/1200/800",
@@ -47,8 +75,9 @@
         "Web Development",
         "HTML"
       ],
-      "projectRole": "Gameplay Programmer",
-      "timeline": "2 weken",
+      "projectRole": "Web Developer",
+      "timeline": "-",
+      "Status": "Online",
       "mechanics": [
         {
           "subtitle": "Movement System",

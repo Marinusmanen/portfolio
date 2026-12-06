@@ -4,7 +4,7 @@ import profilePic from "./pictures/Foto_Portfolio1.webp";
 export const siteConfig = {
   name: "Marijn van Veggel",
   role: "XR Software Developer",
-  tagline: "Ik ontwikkel interactieve XR-ervaringen met Unity en C#. Met een passie voor animatie en motion capture breng ik digitale werelden en personages tot leven, van de eerste regel code tot beweging vastgelegd met het Rokoko MoCap-pak.",
+  tagline: "Ik ontwikkel interactieve XR-ervaringen met Unity en C#, met huidige uitgroei naar C++ projecten en Embedded System programming. Met een passie voor animatie en MoCap breng ik digitale werelden en personages tot leven. Van de eerste regel code tot beweging vastgelegd met het Rokoko MoCap-pak.",
   aboutImage: profilePic,
   TLTitle: "Bouw je eigen Animatie!",
   cv: "portfolio/Media/CV_MvV.pdf",

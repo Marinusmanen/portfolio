@@ -32,7 +32,7 @@ export default function Footer() {
           © {new Date().getFullYear()} Marijn v. Veggel. Alle rechten voorbehouden.
         </p>
 
-        <form onSubmit={handleSubmit} className="flex justify-center gap-2">
+        {/* <form onSubmit={handleSubmit} className="flex justify-center gap-2">
           <input
             type="text"
             value={value}
@@ -51,8 +51,8 @@ export default function Footer() {
         {error && (
           <p className="text-red-500 text-xs">
             Geen speciale code
-          </p>
-        )}
+          </p> }
+        )} */}
       </div>
     </footer>
   );

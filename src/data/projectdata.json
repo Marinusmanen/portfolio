@@ -185,7 +185,10 @@
       "tagline": "Een Unity multiplayer platformer game die draait op een Steamdeck en Windows met controller.",
       "description": "Game Development – Multiplayer Platformer\n\nDeze singleplayer- en multiplayer-platformer draait om een chaotische race naar de finish! Spelers nemen het tegen elkaar op in een uitdagend parcours waarin snelheid, timing en sabotage centraal staan.\n\nTijdens de race kunnen spelers bommen naar elkaar gooien en elkaar punchen om tegenstanders te hinderen en kostbare tijd te laten verliezen. Het doel is simpel: bereik als eerste de finish en win de race!\n\nNaast de multiplayer bevat de game ook een singleplayermodus waarin de speler het opneemt tegen een AI-gestuurde NPC. Deze tegenstander probeert de speler actief te saboteren door bommen te gooien en aanvallen uit te voeren, terwijl hij zelf ook probeert de finish te bereiken.\n\nDe game is ontwikkeld voor Windows en Steam Deck en ondersteunt zowel Xbox 360- als PlayStation 4 DualShock-controllers.\n\nMotion Capture\n\nEen belangrijk onderdeel van de game is de karakteranimatie. Alle animaties zijn zelf opgenomen met een Rokoko Motion Capture Suit. Door deze motion capture-data te gebruiken, hebben de personages een overdreven, wiebelige en onvoorspelbare bewegingsstijl gekregen. Dit zorgt voor een komische gameplay-ervaring, geïnspireerd door games zoals Gang Beasts en Human: Fall Flat.",
       "thumbnail": "/portfolio/Pics/FB/FB_Gameplay.webp",
-      "youtube": "https://www.youtube.com/embed/c5n3d9Jxf0U",
+      "youtube": [
+        "https://www.youtube.com/embed/c5n3d9Jxf0U",
+        "https://www.youtube.com/embed/kPgKpLBvIMo"
+      ],
       "screenshots": [
         "/portfolio/Pics/FB/FB_Multiplayer.webp",
         "/portfolio/Pics/FB/FB_MainMenu.webp"

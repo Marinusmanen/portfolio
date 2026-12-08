@@ -5,7 +5,7 @@
 
     {
       "id": "URRG",
-      "title": "Untilted Russian Roulette game",
+      "title": "Russian Roulette game",
       "tagline": "Een 3D versie van het klassieke Russische Roulette spel. met een unieke speel twist.",
       "description": "In dit project heb ik een 3D versie van het klassieke Russische Roulette spel ontwikkeld, waarbij spelers tegen elkaar kunnen strijden in een spannende en onvoorspelbare omgeving. Het spel is gebouwd met Unity en C#, en bevat realistische graphics en geluidseffecten om de spanning te verhogen.\n\nDe unieke twist in mijn versie van het spel is dat de speler unieke speelkaarten ontvangt, om het spel nog meer te randomizen, elk met hun eigen voor- en nadelen. Dit voegt een strategisch element toe aan het traditionele spel, waardoor spelers moeten nadenken over hun keuzes voordat ze de trekker overhalen.\n\nDit project heeft mijn vaardigheden in game development, 3D modeling en multiplayer networking aanzienlijk verbeterd.",
       "thumbnail": "https://picsum.photos/seed/asteroids/1200/600",

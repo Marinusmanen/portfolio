@@ -40,14 +40,14 @@ export default function Header() {
       <header className="sticky top-0 z-50 bg-(--surface) border-b border-(--bordercolor)">
         
         <nav className="relative container mx-auto px-4 h-20 flex items-center justify-center">
-          {/* Logo */}
+          {/* Logo
           <div>
             <img 
               src="./Logo.webp" 
               alt="Logo"
               className="h-30 w-auto"
             />
-          </div>
+          </div> */}
 
           {/*NAAM */}
           <Link 

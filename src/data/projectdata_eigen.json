@@ -95,6 +95,30 @@
           "code": "void SpawnAsteroid()\n{\n    Vector3 pos = Random.onUnitSphere * spawnRadius;\n    float size = Random.Range(0.5f, 2.5f);\n\n    GameObject ast = Instantiate(asteroidPrefab, pos, Random.rotation);\n    ast.transform.localScale = Vector3.one * size;\n\n    Rigidbody rb = ast.GetComponent<Rigidbody>();\n    rb.AddForce(Random.onUnitSphere * Random.Range(5,15), ForceMode.Impulse);\n}"
         }
       ]
+    },
+
+    {
+      "id": "URRG",
+      "title": "Russian Roulette game",
+      "tagline": "Een 3D versie van het klassieke Russische Roulette spel. met een unieke speel twist.",
+      "description": "In dit project ontwikkel ik een 3D versie van het klassieke Russische Roulette, waarbij spelers tegen elkaar strijden in een spannende en onvoorspelbare omgeving. Het spel is gebouwd met Unity en C# en bevat geluidseffecten om de spanning te verhogen.\n\nDe unieke twist in mijn versie is dat spelers speciale speelkaarten ontvangen, elk met eigen voor- en nadelen. Dit voegt een strategisch element toe aan het traditionele spel, waardoor spelers goed moeten nadenken voordat ze de trekker overhalen.\n\nDe game logica werkt momenteel op basisniveau. Het plan is om met motion capture realistische characters uit Character Creator (Reallusion) te animeren, zodat de speler het realisme van het spel echt voelt.\n\nDit project heeft mijn vaardigheden in game development, 3D modeling en motion capture aanzienlijk verbeterd.",
+      "thumbnail": "/portfolio//Pics/RRG/RRG_01.webp",
+      "youtube": "",
+      "screenshots": [
+        "/portfolio//Pics/RRG/RRG_01.webp",
+        "/portfolio//Pics/RRG/RRG_02.webp"
+      ],
+      "tags": [
+        "C#",
+        "Unity",
+        "Motion Capture"
+      ],
+      "Status": "In Ontwikkeling",
+      "projectRole": "Gameplay Programmer",
+      "timeline": "-",
+      "mechanics": [
+
+      ]
     }
   ]
 }

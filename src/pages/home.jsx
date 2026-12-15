@@ -9,7 +9,7 @@ export default function Home() {
     <div>
       {/* Hero Section */}
       <section className="relative py-24 px-4 overflow-hidden">
-        {/* Decorations: PCB traces, VR grid, mocap / electronics / code / VR drawings */}
+        {/* Decoraties: PCB traces, VR grid, mocap / electronics / code / VR drawings */}
         <HeroDecor />
 
         {/* Decoratieve glow achter foto */}

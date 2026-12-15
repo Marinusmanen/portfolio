@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { LanguageContext } from "./Language";
 import "../index.css";
 
 export default function Footer() {
+  const { t } = useContext(LanguageContext);
   const [value, setValue] = useState("");
   const [error, setError] = useState(false);
 
@@ -29,7 +31,7 @@ export default function Footer() {
       <div className="container mx-auto px-4 text-center space-y-2">
 
         <p className="text-(--muted) text-sm">
-          © {new Date().getFullYear()} Marijn v. Veggel. Alle rechten voorbehouden.
+          © {new Date().getFullYear()} Marijn v. Veggel. {t("footer.rights")}
         </p>
 
         {/* <form onSubmit={handleSubmit} className="flex justify-center gap-2">

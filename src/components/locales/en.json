@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Me",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "home": {
+    "role": "XR Software Developer",
+    "tagline": "I develop interactive XR experiences with Unity and C#, now growing into C++ projects and embedded systems programming. With a passion for animation and MoCap, I bring digital worlds and characters to life. From the first line of code to movement captured with the Rokoko MoCap suit.",
+    "timelineTitle": "Build your own Animation!",
+    "interest": {
+      "title": "Interest in Electronics, VR and Motion Capture",
+      "text": "I have been fascinated by technology and how things work since I was young. I took old devices apart to discover what was inside and became enthusiastic about building technical projects myself, for example when I put together my first robot arm. As I grew older, I developed a passion for electronics, virtual reality, game development and motion capture. My favorite video game, Detroit: Become Human (by Quantic Dream), inspired me to create interactive experiences where technology and immersion come together. I am currently working on projects involving motion capture in Unreal Engine and Unity, microcontrollers such as Arduino and ESP32, PCB design with KiCad, and (VR) games at my school. I enjoy experimenting with new techniques and challenges to further develop my knowledge and skills."
+    },
+    "education": {
+      "title": "My Education and Experience",
+      "text": "I am currently a third-year XR (Extended Reality) student at Grafisch Lyceum Utrecht, where I focus on interactive media and technology. During my studies I have gained experience with 3D modeling, animation, programming and developing interactive experiences, among other things. I do a lot of programming in C# for Unity and C++ for Unreal Engine and the Arduino IDE. Most of my experience is with Unity and C#, while I also experiment a lot with C++ in game development, electronics and microcontrollers. Alongside my studies I work on my own projects, which allows me to keep expanding my technical and creative skills."
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  },
+  "about": {
+    "title": "About me",
+    "story": "My Story",
+    "long": "I'm Marijn van Veggel, a driven XR Software Developer student at Grafisch Lyceum Utrecht, with a passion for combining technology and creativity. I enjoy turning ideas into interactive experiences and solving technical challenges. With a practical and curious mindset, I like to experiment with new techniques and look for innovative ways to bring software and hardware together. I keep challenging myself to develop new skills and to turn my ideas into projects that people can experience.",
+    "softSkills": [
+      "Collaboration with designers",
+      "Giving, receiving & processing feedback",
+      "Problem-solving",
+      "Creative thinking",
+      "Communication & Presentation"
+    ],
+    "hardSkills": [
+      "Unity & XR Interaction Toolkit",
+      "C# Scripting",
+      "Git & Version Control",
+      "Embedded Systems / Microcontrollers programming",
+      "Rokoko MoCap & Animation"
+    ]
+  },
+  "contact": {
+    "intro": "Interested in working together or just have a question? Feel free to get in touch!",
+    "direct": "Direct contact",
+    "directText": "Send me an email and I'll reply as soon as possible.",
+    "findOnline": "Find me online",
+    "github": "View my code and projects",
+    "linkedin": "Connect with me",
+    "itch": "Play my games"
+  },
+  "projects": {
+    "title": "My Projects",
+    "tabSchool": "School",
+    "tabOwn": "Personal",
+    "notFound": "Project not found"
+  },
+  "project": {
+    "view": "View Project →",
+    "about": "About this project",
+    "role": "Role",
+    "timeline": "Timeline",
+    "status": "Status",
+    "unknown": "Unknown",
+    "schoolYear": "School year",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "timeline": {
+    "desktopOnly": "View on desktop to build an animation!",
+    "addLimbTooltip": "Add a limb to animate",
+    "title": "Stickman Animation",
+    "length": "Length",
+    "add": "+ Add",
+    "addTrack": "Add limb track",
+    "allAdded": "All limbs have been added",
+    "playbackNote": "(Playback stops automatically when editing)",
+    "selected": "Selected",
+    "addTrackToAnimate": "Add a track to animate",
+    "hint1": "Drag limbs into the desired pose.",
+    "hint2": "Add keyframes with the \"Keyframe\" button or the \"K\" key.",
+    "hint3": "Play with the \"Play\" button or the space bar.",
+    "tip": "Tip",
+    "tipSpace": "Space = Play/Pause.",
+    "tipKey": "K = Place a keyframe on the track."
+  }
+}

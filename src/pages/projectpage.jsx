@@ -1,9 +1,11 @@
+import { useContext } from "react";
 import { useParams } from "react-router-dom";
+import { LanguageContext } from "../components/Language";
+import { localizeProject } from "../utils/localizeProject";
 import projectData from "../data/projectdata.json";
+import projectDataEn from "../data/projectdata.en.json";
 import projectDataEigen from "../data/projectdata_eigen.json";
-const allProjects = {
-    projects: [...projectData.projects, ...projectDataEigen.projects]
-};
+import projectDataEigenEn from "../data/projectdata_eigen.en.json";
 import ProjectHeader from "../components/projects/ProjectHeader";
 import ProjectInfo from "../components/projects/ProjectInfo";
 import ProjectGallery from "../components/projects/ProjectGallery";
@@ -12,10 +14,19 @@ import ProjectPrevNext from "../components/projects/ProjectPrevNext";
 
 export default function ProjectPage() {
     const { projectId } = useParams();
+    const { lang, t } = useContext(LanguageContext);
+
+    // Beide bestanden blijven gescheiden; hier worden ze alleen voor de prev/next-lijst samengevoegd
+    const allProjects = {
+        projects: [
+            ...projectData.projects.map((p) => localizeProject(p, lang, projectDataEn)),
+            ...projectDataEigen.projects.map((p) => localizeProject(p, lang, projectDataEigenEn)),
+        ],
+    };
     const project = allProjects.projects.find(p => p.id === projectId);
 
     if (!project) {
-        return <div className="container mx-auto px-4 py-12 text-center">Project niet gevonden</div>;
+        return <div className="container mx-auto px-4 py-12 text-center">{t("projects.notFound")}</div>;
     }
 
     // Find previous and next projects (with looping)

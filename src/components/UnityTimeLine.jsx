@@ -1,5 +1,6 @@
 "use client";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
+import { LanguageContext } from "./Language";
 
 const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
 
@@ -71,6 +72,7 @@ const ALL_LIMBS = [
 /*  What mobile / tablet visitors see instead of the animator          */
 /* ------------------------------------------------------------------ */
 function DesktopOnlyNotice() {
+  const { t } = useContext(LanguageContext);
   return (
     <div className="w-full rounded-2xl border border-(--muted) bg-black/20 overflow-hidden">
       <div className="flex flex-col items-center justify-center gap-4 px-6 py-16 text-center">
@@ -91,7 +93,7 @@ function DesktopOnlyNotice() {
         </svg>
 
         <p className="text-lg font-medium text-(--text)">
-          Bekijk op desktop om een animatie te bouwen!
+          {t("timeline.desktopOnly")}
         </p>
       </div>
     </div>
@@ -115,6 +117,7 @@ export default function WorkingAnimationLine() {
 /*  The animator itself (unchanged, only renamed)                      */
 /* ------------------------------------------------------------------ */
 function AnimatorDesktop() {
+  const { t } = useContext(LanguageContext);
   // ===== Timeline basics =====
   const duration = 5.0; // ✅ 5 seconds
   const basePxPerSec = 240; // lower because duration is bigger now
@@ -397,7 +400,7 @@ function AnimatorDesktop() {
     setIsPlaying(false); // nice UX: stop playback when editing
     setSelectedTrackId(limbId);
     if (!trackIds.has(limbId)) {
-      setDrag({ type: "tooltip", limbId, message: "Voeg ledemaat toe om te animeren" }); // first add track
+      setDrag({ type: "tooltip", limbId, message: t("timeline.addLimbTooltip") }); // first add track
       return;
     }
     setDrag({ type: "limb", limbId });
@@ -442,9 +445,9 @@ function AnimatorDesktop() {
       {/* Toolbar */}
       <div className="flex items-center justify-between px-3 h-11 border-b border-(--muted) bg-black/30">
         <div className="flex items-center gap-3">
-          <div className="text-sm text-(--text) font-semibold">Animatie Stickman</div>
+          <div className="text-sm text-(--text) font-semibold">{t("timeline.title")}</div>
           <div className="text-xs text-(--muted)">
-            Lengte: {duration.toFixed(1)}s
+            {t("timeline.length")}: {duration.toFixed(1)}s
           </div>
         </div>
 
@@ -520,17 +523,17 @@ function AnimatorDesktop() {
                 className="text-xs text-(--accent) hover:opacity-80"
                 onClick={() => setShowAdd((s) => !s)}
               >
-                + Toevoegen
+                {t("timeline.add")}
               </button>
 
               {showAdd && (
                 <div className="absolute right-0 mt-2 w-44 rounded-xl border border-(--muted) bg-black/80 backdrop-blur p-2 z-20">
                   <div className="text-[11px] text-(--muted) px-2 py-1">
-                    Toevoeging ledemaat track
+                    {t("timeline.addTrack")}
                   </div>
                   {addableLimbs.length === 0 && (
                     <div className="text-xs text-red-500 px-2 py-2">
-                      Alle ledematen zijn toegevoegd
+                      {t("timeline.allAdded")}
                     </div>
                   )}
                   {addableLimbs.map((l) => (
@@ -578,14 +581,14 @@ function AnimatorDesktop() {
           </div>
 
           <div className="px-5 pb-3 text-s text-(--muted) border-t border-(--muted) bg-black/15">
-            - Sleep ledenmaten naar verlangde pose. <br />
-            - Voeg keyframes toe met de "Keyframe" knop of "K" toets. <br />
-            - Speel af met de "Play" knop of spatiebalk.
+            - {t("timeline.hint1")} <br />
+            - {t("timeline.hint2")} <br />
+            - {t("timeline.hint3")}
           </div>
           <div className="px-5 py-3 text-s text-(--muted) border-t border-(--muted) bg-black/15">
-            Tip: <br />
-            Spatie = Afspelen/Pauze. <br />
-            K = Keyframe plaatsen op track.
+            {t("timeline.tip")}: <br />
+            {t("timeline.tipSpace")} <br />
+            {t("timeline.tipKey")}
           </div>
         </div>
 
@@ -833,13 +836,13 @@ function AnimatorDesktop() {
 
               <div className="absolute left-3 bottom-3 text-xs text-(--muted)">
                 Sleep de handles om de ledematen te roteren. <br />
-                (Playback stopt automatisch bij bewerken)
+                {t("timeline.playbackNote")}
               </div>
             </div>
 
             <div className="mt-3 text-xs text-(--muted)">
-              Geselecteerd: <span className="text-(--text)">{selectedTrackId}</span>{" "}
-              {trackIds.has(selectedTrackId) ? "" : <span className="text-xs text-red-500 px-2 py-2">(Voeg een track toe om te animeren)</span>}
+              {t("timeline.selected")}: <span className="text-(--text)">{selectedTrackId}</span>{" "}
+              {trackIds.has(selectedTrackId) ? "" : <span className="text-xs text-red-500 px-2 py-2">({t("timeline.addTrackToAnimate")})</span>}
             </div>
           </div>
         </div>

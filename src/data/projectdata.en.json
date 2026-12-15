@@ -1,0 +1,76 @@
+{
+  "bumpyrush": {
+    "tagline": "A multiplayer battle game with bumper cars and physics-based controls.",
+    "description": "BumpyRush is a multiplayer battle game in which players drive bumper cars in an arena. The goal is to collect items before the other players do, through strategic movement and the use of power-ups. The game uses physics-based controls, so the vehicles react realistically to the environment and the player's actions.\n\nThe project gave me the chance to improve my skills in Unity, C# and multiplayer networking, as well as implementing complex physics interactions.",
+    "timeline": "8 weeks",
+    "Status": "Playable (Will be released on Steam)",
+    "year": "Year 2, 4th Quarter",
+    "mechanics": [
+      {
+        "description": "I took on the task of getting the most out of the physics-based controls by writing a script that handles the movement of the bumper cars. This script uses Unity's physics engine to simulate realistic acceleration, braking and steering, so the vehicles react naturally to player input and interactions with the environment."
+      }
+    ]
+  },
+  "vr-shooter": {
+    "tagline": "A unique VR shooter with physics-based weapons and a big boss fight.",
+    "description": "In this VR shooter I worked together with the GLU Artist students to create an immersive experience. You fight robots in a dream you experience in a hospital.\n\nThe project also includes a challenging boss fight in which the player has to move strategically and use the environment to survive. The boss has multiple attack patterns that force players to adapt their tactics.\n\nThis project helped me improve my skills in VR development, physics simulation and enemy AI.",
+    "timeline": "4 weeks",
+    "Status": "Playable",
+    "year": "Year 1, 4th Quarter",
+    "mechanics": [
+      {
+        "description": "The boss can follow the player with rotating parts and performs various attacks, such as a slam attack and a laser attack, which are chosen at random. The script also manages the entire boss fight flow, including starting the fight, playing animations and sounds, triggering attacks at time intervals and handling the boss's death. This creates a dynamic and interactive end-boss experience for the player."
+      }
+    ]
+  },
+  "medieval mimicry": {
+    "tagline": "A VR + MoCap game running LIVE in Unity",
+    "description": "Step into a unique VR experience where your own body is the controller. Using the Rokoko Smartsuit Pro 2, your movements are captured in real time and translated into the game world. In this Unity game you are challenged to accurately imitate the physical poses of medieval characters to progress.\n\nCombining technology and gameplay creates an interactive experience in which timing, precision and body control are central. This game explores the possibilities of motion capture within VR and shows how physical interaction can add a new layer to immersive gameplay.",
+    "timeline": "4 weeks",
+    "Status": "Playable",
+    "year": "Year 2, Quarter 1",
+    "mechanics": [
+      {
+        "subtitle": "Forcing the MoCap player object to stay in place",
+        "description": "This script keeps the player (Rokoko body) completely in place by 'locking' its position and rotation after calibration. In LateUpdate the original position and rotation are reapplied every frame, so external influences from Rokoko tracking have no effect on the character's root. This was the hardest script to make, because the Rokoko systems themselves have many internal settings and overrides that constantly try to change the transform."
+      }
+    ]
+  },
+  "control-panel": {
+    "tagline": "A physical control panel that can be controlled through an Arduino and shows output in Unity.",
+    "description": "This is a Proof of Concept (POC) project in which I built a physical control panel that communicates with Unity through an Arduino. The panel contains buttons, switches and potentiometers that provide input to the game, while LEDs and displays show output from the game. This project demonstrates how physical interfaces can be integrated into digital environments for a more interactive experience.\n\nThe project taught me how to set up serial communication between hardware and software, how to process input from physical components in Unity, and how to send visual feedback back to the physical panel.",
+    "timeline": "4 weeks",
+    "year": "Year 2, Quarter 3",
+    "Status": "Not Playable",
+    "mechanics": [
+      {
+        "subtitle": "Arduino C++ Script for Serial Communication",
+        "description": "This Arduino script reads the state of a button and a potentiometer and sends this data to Unity over serial communication. The script also contains logic for blinking LEDs based on commands it receives from Unity. This makes it possible to use physical input in the game and send visual feedback back to the physical panel."
+      }
+    ]
+  },
+  "oasis": {
+    "tagline": "An interactive Maestro game",
+    "description": "For the OASIS project I travelled to Rotterdam with four fellow students to develop an interactive, hardware-driven game in Unity. In collaboration with two students from another vocational school in Eindhoven, we built a local multiplayer experience inspired by games like Just Dance. \n\n Players control the game with their hand movements and follow the direction of arrows on the screen to play musical sounds at the right moment. A webcam registers the players' movements, after which the game determines whether the correct movement was made. Both players compete against each other to get the highest score.",
+    "timeline": "4 weeks",
+    "Status": "Not Playable",
+    "year": "Year 2, Quarter 3",
+    "mechanics": [
+      {
+        "description": "My biggest responsibility was the physical experience of the game. For this I worked with Astera Titan Tubes to create dynamic lighting effects that respond to the players' actions. The lighting gives direct feedback when a player performs a movement correctly or incorrectly, making the physical environment part of the game experience. \n\n To make this possible, I connected the lighting to Unity over a UDP connection. This allowed the game to control the light animations, so the players' actions became visible not only on the screen but also in the physical space."
+      }
+    ]
+  },
+  "platformer": {
+    "tagline": "A Unity multiplayer platformer that runs on a Steam Deck and on Windows with a controller.",
+    "description": "Game Development – Multiplayer Platformer\n\nThis single-player and multiplayer platformer is all about a chaotic race to the finish! Players face each other in a challenging course where speed, timing and sabotage are key.\n\nDuring the race, players can throw bombs at each other and punch each other to hinder opponents and make them lose precious time. The goal is simple: reach the finish first and win the race!\n\nBesides multiplayer, the game also has a single-player mode in which the player faces an AI-controlled NPC. This opponent actively tries to sabotage the player by throwing bombs and performing attacks, while also trying to reach the finish itself.\n\nThe game was developed for Windows and Steam Deck and supports both Xbox 360 and PlayStation 4 DualShock controllers.\n\nMotion Capture\n\nAn important part of the game is the character animation. All animations were recorded myself with a Rokoko Motion Capture Suit. By using this motion capture data, the characters have an exaggerated, wobbly and unpredictable movement style. This creates a comedic gameplay experience, inspired by games like Gang Beasts and Human: Fall Flat.",
+    "timeline": "8 weeks",
+    "year": "Year 2, Quarter 1",
+    "Status": "Playable locally",
+    "mechanics": [
+      {
+        "description": "This script checks whether two players are connected via their gamepads. It uses Unity's Input System to detect the gamepads and link them to the players. Once both players are connected, the start button is activated so the game can begin. The script also contains debug logs to follow the interactions with the gamepads, which is useful for troubleshooting during development."
+      }
+    ]
+  }
+}

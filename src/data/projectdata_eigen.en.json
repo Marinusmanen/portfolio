@@ -1,0 +1,28 @@
+{
+  "MMCR": {
+    "tagline": "A small test project for receiving Motion Capture data over UDP.",
+    "description": "This project was set up to receive real-time Motion Capture data over UDP and use that data to animate a 3D model in Unity. The system uses a simple UDP listener that picks up data packets and decodes them into usable transform information for different body parts.\n\nThe goal was to create a basic framework that can later be extended for more complex Motion Capture applications, such as live performances or interactive experiences.\n\nThis project helped me understand the basics of network communication in Unity, as well as working with real-time data streams, practicing building a C++ executable and applying this data to 2D models.",
+    "projectRole": "Programmer",
+    "Status": "In Development",
+    "mechanics": [
+      {
+        "description": "This C++ script draws a 2D skeleton in the window based on the received Motion Capture data. The script uses OpenGL for rendering and ImGui for debugging the bone data. The system is designed to process real-time updates and display bone positions and rotations correctly. (See the GitHub repo for script references)"
+      }
+    ]
+  },
+  "PicoConsole": {
+    "tagline": "A small retro console project running on a Raspberry Pi Pico 2W.",
+    "description": "This project was set up to build a small retro console that runs on a Raspberry Pi Pico 2W. The system uses a simple microcontroller setup with a few buttons for input and a DVI Sock that converts the GPIO signal to an HDMI signal for video. The goal was to create a basic framework that can later be extended with various retro games and a wireless controller over Bluetooth using an ESP32-S3.\n\nThe project involved writing firmware for the Raspberry Pi Pico to display video through the DVI module and process button input. This project strengthened my knowledge of embedded systems, hardware interfacing and low-level programming.",
+    "Status": "In Development",
+    "mechanics": [
+      {
+        "description": "The startup screen shows the console's name and version. The system plays a startup sound and waits a few seconds before moving on to the controller search screen. This screen is designed to let the user know the system is initializing and ready for use."
+      }
+    ]
+  },
+  "URRG": {
+    "tagline": "A 3D version of the classic game Russian Roulette, with a unique twist.",
+    "description": "In this project I am developing a 3D version of the classic Russian Roulette, where players compete against each other in a tense and unpredictable environment. The game is built with Unity and C# and includes sound effects to heighten the tension.\n\nThe unique twist in my version is that players receive special playing cards, each with its own advantages and disadvantages. This adds a strategic element to the traditional game, so players have to think carefully before pulling the trigger.\n\nThe game logic currently works at a basic level. The plan is to use motion capture to animate realistic characters from Character Creator (Reallusion), so the player truly feels the realism of the game.\n\nThis project has significantly improved my skills in game development, 3D modeling and motion capture.",
+    "Status": "In Development"
+  }
+}

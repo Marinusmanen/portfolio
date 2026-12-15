@@ -1,9 +1,12 @@
+import { useContext } from "react";
 import { siteConfig } from "../siteConfig";
+import { LanguageContext } from "../components/Language";
 import { Download, Users, Tech } from "../components/icons/icons.jsx";
 
 export default function About() {
+  const { t } = useContext(LanguageContext);
   // Split de about tekst in paragrafen
-  const paragraphs = siteConfig.aboutLong
+  const paragraphs = t("about.long")
     .split("\n\n")
     .map((p) => p.trim())
     .filter(Boolean);
@@ -11,8 +14,8 @@ export default function About() {
   return (
     <div className="py-12 px-4">
       <div className="text-center mb-12">
-        <h1 className="text-5xl font-bold text-(--text) mb-4">Over mij</h1>
-        <p className="text-xl text-(--muted) max-w-2xl mx-auto">{siteConfig.tagline}</p>
+        <h1 className="text-5xl font-bold text-(--text) mb-4">{t("about.title")}</h1>
+        <p className="text-xl text-(--muted) max-w-2xl mx-auto">{t("home.tagline")}</p>
       </div>
 
       <div className="container mx-auto max-w-5xl">
@@ -35,7 +38,7 @@ export default function About() {
               {/* Info */}
               <div className="text-center mb-6 grow flex flex-col justify-center">
                 <h3 className="text-2xl font-bold text-(--text) mb-1">{siteConfig.name}</h3>
-                <p className="text-(--accent) font-medium">{siteConfig.role}</p>
+                <p className="text-(--accent) font-medium">{t("home.role")}</p>
               </div>
 
               {/* CV Download */}
@@ -55,7 +58,7 @@ export default function About() {
           <div className="flex flex-col gap-8 lg:flex-2">
             {/* Bio */}
             <section className="bg-(--surface) border border-(--bordercolor) rounded-lg p-8">
-              <h2 className="text-2xl font-semibold text-(--text) mb-6">Mijn Verhaal</h2>
+              <h2 className="text-2xl font-semibold text-(--text) mb-6">{t("about.story")}</h2>
               <div className="space-y-4">
                 {paragraphs.map((text, i) => (
                   <p key={i} className="text-(--muted) leading-relaxed">
@@ -74,7 +77,7 @@ export default function About() {
                   Soft Skills
                 </h3>
                 <ul className="space-y-2">
-                  {siteConfig.softSkills.map((skill) => (
+                  {t("about.softSkills").map((skill) => (
                     <li key={skill} className="flex items-start gap-2 text-(--muted)">
                       <span className="text-(--accent) mt-1">•</span>
                       <span>{skill}</span>
@@ -90,7 +93,7 @@ export default function About() {
                   Hard Skills
                 </h3>
                 <ul className="space-y-2">
-                  {siteConfig.hardSkills.map((skill) => (
+                  {t("about.hardSkills").map((skill) => (
                     <li key={skill} className="flex items-start gap-2 text-(--muted)">
                       <span className="text-(--accent) mt-1">•</span>
                       <span>{skill}</span>

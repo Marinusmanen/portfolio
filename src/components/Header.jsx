@@ -1,10 +1,11 @@
 import { Link, useLocation } from "react-router-dom";
 import { useContext, useEffect, useState } from "react";
 import { LanguageContext } from "./Language";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function Header() {
   const location = useLocation();
-  const { lang, changeLang } = useContext(LanguageContext);
+  const { t } = useContext(LanguageContext);
 
   const [showDropdown, setShowDropdown] = useState(false);
   const triggerDistance = 80;
@@ -58,13 +59,9 @@ export default function Header() {
             Marijn van Veggel
           </Link>
 
-          {/* Language knop rechts */}
+          {/* Taalkiezer rechts */}
           <div className="absolute right-4">
-            <button
-              onClick={() => changeLang(lang === "en" ? "nl" : "en")}
-              className="px-3 py-1 border border-(--bordercolor) rounded hover:bg-(--surface-hover)">
-              {lang === "en" ? "NL" : "EN"}
-            </button>
+            <LanguageSwitcher />
           </div>
         </nav>
       </header>
@@ -90,7 +87,7 @@ export default function Header() {
                   : "text-(--muted) hover:text-(--text)"
               }`}
             >
-              Home
+              {t("nav.home")}
             </Link>
 
             <Link
@@ -102,7 +99,7 @@ export default function Header() {
                   : "text-(--muted) hover:text-(--text)"
               }`}
             >
-              Over Mij
+              {t("nav.about")}
             </Link>
 
             <Link
@@ -114,7 +111,7 @@ export default function Header() {
                   : "text-(--muted) hover:text-(--text)"
               }`}
             >
-              Projecten
+              {t("nav.projects")}
             </Link>
 
             <Link
@@ -126,7 +123,7 @@ export default function Header() {
                   : "text-(--muted) hover:text-(--text)"
               }`}
             >
-              Contact
+              {t("nav.contact")}
             </Link>
 
           </div>

@@ -1,12 +1,15 @@
+import { useContext } from "react";
 import { siteConfig } from "../siteConfig";
+import { LanguageContext } from "../components/Language";
 import { GitHub, LinkedIn, Itch, Envelope, ChevronRight } from "../components/icons/icons.jsx";
 
 export default function Contact() {
+  const { t } = useContext(LanguageContext);
   // Social media configuratie met iconen
   const socialLinks = [
-    { name: "GitHub", url: siteConfig.socials.github, description: "Bekijk mijn code en projecten", icon: <GitHub className="w-8 h-8" /> },
-    { name: "LinkedIn", url: siteConfig.socials.linkedin, description: "Connect met mij", icon: <LinkedIn className="w-8 h-8" /> },
-    { name: "Itch.io", url: siteConfig.socials.itch, description: "Speel mijn games", icon: <Itch className="w-8 h-8" /> },
+    { name: "GitHub", url: siteConfig.socials.github, description: t("contact.github"), icon: <GitHub className="w-8 h-8" /> },
+    { name: "LinkedIn", url: siteConfig.socials.linkedin, description: t("contact.linkedin"), icon: <LinkedIn className="w-8 h-8" /> },
+    { name: "Itch.io", url: siteConfig.socials.itch, description: t("contact.itch"), icon: <Itch className="w-8 h-8" /> },
   ];
 
   return (
@@ -16,7 +19,7 @@ export default function Contact() {
         <div className="text-center mb-12">
           <h1 className="text-5xl font-bold text-(--text) mb-4">Contact</h1>
           <p className="text-xl text-(--muted) max-w-2xl mx-auto">
-            Interesse in samenwerking of gewoon een vraag? Neem gerust contact op!
+            {t("contact.intro")}
           </p>
         </div>
 
@@ -30,10 +33,10 @@ export default function Contact() {
                 <Envelope className="w-8 h-8" />
               </div>
               <h2 className="text-2xl font-bold text-(--text) mb-2 text-center lg:text-left">
-                Direct contact
+                {t("contact.direct")}
               </h2>
               <p className="text-(--muted) mb-6 text-center lg:text-left">
-                Stuur me een email en ik reageer zo snel mogelijk.
+                {t("contact.directText")}
               </p>
             </div>
             <a
@@ -49,7 +52,7 @@ export default function Contact() {
 
           {/* Social Links - Right/Bottom */}
           <div className="lg:flex-1 flex flex-col gap-4">
-            <h2 className="text-2xl font-bold text-(--text) mb-2">Vind me online</h2>
+            <h2 className="text-2xl font-bold text-(--text) mb-2">{t("contact.findOnline")}</h2>
             {socialLinks.map((social) => (
               <a
                 key={social.name}

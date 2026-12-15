@@ -1,20 +1,29 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import ProjectCard from "../components/ProjectCard";
+import { LanguageContext } from "../components/Language";
+import { localizeProject } from "../utils/localizeProject";
+
+// Twee losse bronbestanden, met elk hun eigen Engelse overlay
 import projectData from "../data/projectdata.json";
+import projectDataEn from "../data/projectdata.en.json";
 import projectDataEigen from "../data/projectdata_eigen.json";
+import projectDataEigenEn from "../data/projectdata_eigen.en.json";
 
 export default function Projects() {
+  const { lang, t } = useContext(LanguageContext);
   const [activeTab, setActiveTab] = useState("school");
 
   const projects =
     activeTab === "school"
-      ? projectData.projects
-      : projectDataEigen.projects;
+      ? projectData.projects.map((p) => localizeProject(p, lang, projectDataEn))
+      : projectDataEigen.projects.map((p) =>
+          localizeProject(p, lang, projectDataEigenEn)
+        );
 
   return (
     <main className="container mx-auto px-4 py-12">
       <h1 className="text-4xl font-bold text-center mb-12 text-(--text)">
-        Mijn Projecten
+        {t("projects.title")}
       </h1>
 
       {/* Tabs */}
@@ -26,7 +35,7 @@ export default function Projects() {
               ? "bg-(--primary) text-white"
               : "bg-gray-200 text-gray-700"}`}
         >
-          School
+          {t("projects.tabSchool")}
         </button>
 
         <button
@@ -36,7 +45,7 @@ export default function Projects() {
               ? "bg-(--primary) text-white"
               : "bg-gray-200 text-gray-700"}`}
         >
-          Eigen
+          {t("projects.tabOwn")}
         </button>
       </div>
 

@@ -1,7 +1,10 @@
+import { useContext } from "react";
 import { Link } from "react-router-dom";
+import { LanguageContext } from "./Language";
 import IconChooser from "./projects/ProjectIconChooser";
 
 export default function ProjectCard({ project }) {
+  const { t } = useContext(LanguageContext);
   return (
     <Link
       to={`/projects/${project.id}`}
@@ -39,7 +42,7 @@ export default function ProjectCard({ project }) {
         {/* Hover overlay */}
         <div className="absolute inset-0 bg-(--overlay) opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
           <span className="text-(--text) font-semibold">
-            Bekijk Project →
+            {t("project.view")}
           </span>
         </div>
       </div>

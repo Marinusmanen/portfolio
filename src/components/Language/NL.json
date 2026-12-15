@@ -1,0 +1,21 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "Over Mij",
+    "projects": "Projecten",
+    "contact": "Contact"
+  },
+  "home": {
+    "role": "VUL IN: role uit siteConfig (NL)",
+    "tagline": "VUL IN: tagline uit siteConfig (NL)",
+    "timelineTitle": "VUL IN: TLTitle uit siteConfig (NL)",
+    "interest": {
+      "title": "Interesse in Electronics, VR en Motion Capture",
+      "text": "Al van jongs af aan ben ik gefascineerd door technologie en hoe dingen werken. Ik haalde oude apparaten uit elkaar om te ontdekken wat erin zat en raakte enthousiast over het zelf bouwen van technische projecten, onder andere toen ik mijn eerste robotarm in elkaar zette. Naarmate ik ouder werd, ontwikkelde ik een passie voor elektronica, virtual reality, game development en motion capture. Mijn favoriete videogame, Detroit: Become Human (van Quantic Dream), inspireerde me om zelf interactieve ervaringen te creëren waarin technologie en beleving samenkomen. Momenteel werk ik aan projecten met motion capture in Unreal Engine en Unity, microcontrollers zoals Arduino en ESP32, PCB-ontwerp met KiCad, en (VR) Games op mijn opleiding. Ik blijf graag experimenteren met nieuwe technieken en uitdagingen om mijn kennis en vaardigheden verder te ontwikkelen."
+    },
+    "education": {
+      "title": "Mijn opleiding en ervaring",
+      "text": "Ik ben momenteel derdejaars student XR (Extended Reality) aan het Grafisch Lyceum Utrecht, waar ik me richt op interactieve media en technologie. Tijdens mijn opleiding heb ik ervaring opgedaan met onder andere 3D-modellering, animatie, programmeren en het ontwikkelen van interactieve ervaringen. Ik houd me veel bezig met programmeren in C# voor Unity en C++ voor Unreal Engine en de Arduino IDE. Mijn meeste ervaring ligt bij Unity en C#, terwijl ik daarnaast veel experimenteer met C++ op het gebied van game development, elektronica en microcontrollers. Naast mijn opleiding werk ik aan eigen projecten, waarmee ik mijn technische en creatieve vaardigheden blijf uitbreiden."
+    }
+  }
+}

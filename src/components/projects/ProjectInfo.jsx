@@ -1,4 +1,8 @@
+import { useContext } from "react";
+import { LanguageContext } from "../Language";
+
 export default function ProjectInfo({ project }) {
+  const { t } = useContext(LanguageContext);
     const paragraphs = project.description.split("\n\n");
 
   return (
@@ -7,7 +11,7 @@ export default function ProjectInfo({ project }) {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Description - takes 2 columns on desktop */}
         <div className="md:col-span-2 space-y-3">
-          <h2 className="text-xl font-semibold text-(--text)">Over dit project</h2>
+          <h2 className="text-xl font-semibold text-(--text)">{t("project.about")}</h2>
 
           {/* Render each paragraph separately for better spacing */}
           {paragraphs.map((text, i) => (
@@ -23,23 +27,23 @@ export default function ProjectInfo({ project }) {
 
           <ul className="text-sm space-y-2 text-(--muted)">
             <li className="flex justify-between border-b border-(--bordercolor) pb-1">
-              <span className="font-medium text-(--text)">Rol</span>
+              <span className="font-medium text-(--text)">{t("project.role")}</span>
               <span>{project.projectRole}</span>
             </li>
 
             <li className="flex justify-between border-b border-(--bordercolor) pb-1">
-              <span className="font-medium text-(--text)">Tijdlijn</span>
+              <span className="font-medium text-(--text)">{t("project.timeline")}</span>
               <span>{project.timeline}</span>
             </li>
 
               <li className="flex justify-between border-b border-(--bordercolor) pb-1">
                 <span className="font-medium text-(--text)">Status</span>
-                <span>{project.Status || "Onbekend"}</span>
+                <span>{project.Status || t("project.unknown")}</span>
               </li>
 
             {project.year && project.year !== "-" && (
               <li className="flex justify-between border-b border-(--bordercolor) pb-1">
-                <span className="font-medium text-(--text)">Schooljaar</span>
+                <span className="font-medium text-(--text)">{t("project.schoolYear")}</span>
                 <span>{project.year}</span>
               </li>
             )}

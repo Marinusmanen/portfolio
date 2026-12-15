@@ -1,0 +1,21 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Me",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "home": {
+    "role": "FILL IN: role from siteConfig (EN)",
+    "tagline": "FILL IN: tagline from siteConfig (EN)",
+    "timelineTitle": "FILL IN: TLTitle from siteConfig (EN)",
+    "interest": {
+      "title": "Interest in Electronics, VR and Motion Capture",
+      "text": "I have been fascinated by technology and how things work since I was young. I took old devices apart to discover what was inside and became enthusiastic about building technical projects myself, for example when I put together my first robot arm. As I grew older, I developed a passion for electronics, virtual reality, game development and motion capture. My favorite video game, Detroit: Become Human (by Quantic Dream), inspired me to create interactive experiences where technology and immersion come together. I am currently working on projects involving motion capture in Unreal Engine and Unity, microcontrollers such as Arduino and ESP32, PCB design with KiCad, and (VR) games at my school. I enjoy experimenting with new techniques and challenges to further develop my knowledge and skills."
+    },
+    "education": {
+      "title": "My Education and Experience",
+      "text": "I am currently a third-year XR (Extended Reality) student at Grafisch Lyceum Utrecht, where I focus on interactive media and technology. During my studies I have gained experience with 3D modeling, animation, programming and developing interactive experiences, among other things. I do a lot of programming in C# for Unity and C++ for Unreal Engine and the Arduino IDE. Most of my experience is with Unity and C#, while I also experiment a lot with C++ in game development, electronics and microcontrollers. Alongside my studies I work on my own projects, which allows me to keep expanding my technical and creative skills."
+    }
+  }
+}

@@ -1,15 +1,19 @@
+import { useContext } from "react";
 import { siteConfig } from "../siteConfig";
 import TimeLineDragger from "../components/UnityTimeLine";
 import { HeroDecor, TraceDivider } from "../components/Decor.jsx";
+import { LanguageContext } from "../components/Language";
 import Foto2 from "../pictures/Foto_Portfolio2.webp";
 import Foto3 from "../pictures/Foto_Portfolio3.webp";
 
 export default function Home() {
+  const { t } = useContext(LanguageContext);
+
   return (
     <div>
       {/* Hero Section */}
       <section className="relative py-24 px-4 overflow-hidden">
-        {/* Decoraties: PCB traces, VR grid, mocap / electronics / code / VR drawings */}
+        {/* Decorations: PCB traces, VR grid, mocap / electronics / code / VR drawings */}
         <HeroDecor />
 
         {/* Decoratieve glow achter foto */}
@@ -29,12 +33,12 @@ export default function Home() {
             {siteConfig.name}
           </h1>
           <p className="text-xl text-(--accent) font-medium mb-4">
-            {siteConfig.role}
+            {t("home.role")}
           </p>
 
           {/* Tagline */}
           <p className="text-lg text-(--muted) max-w-xl mb-8">
-            {siteConfig.tagline}
+            {t("home.tagline")}
           </p>
         </div>
       </section>
@@ -44,7 +48,7 @@ export default function Home() {
       {/* Timeline Title */}
       <div className="container mx-auto text-center mt-8">
         <h2 className="text-3xl font-bold text-(--text)">
-          {siteConfig.TLTitle}
+          {t("home.timelineTitle")}
         </h2>
       </div>
 
@@ -66,12 +70,10 @@ export default function Home() {
           />
           <div className="text-center md:text-left">
             <h3 className="text-2xl font-bold text-(--text) mb-3">
-              Interesse in Electronics, VR en Motion Capture
+              {t("home.interest.title")}
             </h3>
             <p className="text-lg text-(--muted)">
-              Al van jongs af aan ben ik gefascineerd door technologie en hoe dingen werken. Ik haalde oude apparaten uit elkaar om te ontdekken wat erin zat en raakte enthousiast over het zelf bouwen van technische projecten, onder andere toen ik mijn eerste robotarm in elkaar zette.
-              Naarmate ik ouder werd, ontwikkelde ik een passie voor elektronica, virtual reality, game development en motion capture. Mijn favoriete videogame, Detroit: Become Human (van Quantic Dream), inspireerde me om zelf interactieve ervaringen te creëren waarin technologie en beleving samenkomen.
-              Momenteel werk ik aan projecten met motion capture in Unreal Engine en Unity, microcontrollers zoals Arduino en ESP32, PCB-ontwerp met KiCad, en (VR) Games op mijn opleiding. Ik blijf graag experimenteren met nieuwe technieken en uitdagingen om mijn kennis en vaardigheden verder te ontwikkelen.
+              {t("home.interest.text")}
             </p>
           </div>
         </div>
@@ -85,12 +87,10 @@ export default function Home() {
           />
           <div className="text-center md:text-right">
             <h3 className="text-2xl font-bold text-(--text) mb-3">
-              Mijn opleiding en ervaring
+              {t("home.education.title")}
             </h3>
             <p className="text-lg text-(--muted)">
-              Ik ben momenteel derdejaars student XR (Extended Reality) aan het Grafisch Lyceum Utrecht, waar ik me richt op interactieve media en technologie. Tijdens mijn opleiding heb ik ervaring opgedaan met onder andere 3D-modellering, animatie, programmeren en het ontwikkelen van interactieve ervaringen.
-              Ik houd me veel bezig met programmeren in C# voor Unity en C++ voor Unreal Engine en de Arduino IDE. Mijn meeste ervaring ligt bij Unity en C#, terwijl ik daarnaast veel experimenteer met C++ op het gebied van game development, elektronica en microcontrollers.
-              Naast mijn opleiding werk ik aan eigen projecten, waarmee ik mijn technische en creatieve vaardigheden blijf uitbreiden.
+              {t("home.education.text")}
             </p>
           </div>
         </div>

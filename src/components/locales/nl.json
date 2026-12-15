@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "Over Mij",
+    "projects": "Projecten",
+    "contact": "Contact"
+  },
+  "home": {
+    "role": "XR Software Developer",
+    "tagline": "Ik ontwikkel interactieve XR-ervaringen met Unity en C#, met huidige uitgroei naar C++ projecten en Embedded System programming. Met een passie voor animatie en MoCap breng ik digitale werelden en personages tot leven. Van de eerste regel code tot beweging vastgelegd met het Rokoko MoCap-pak.",
+    "timelineTitle": "Bouw je eigen Animatie!",
+    "interest": {
+      "title": "Interesse in Electronics, VR en Motion Capture",
+      "text": "Al van jongs af aan ben ik gefascineerd door technologie en hoe dingen werken. Ik haalde oude apparaten uit elkaar om te ontdekken wat erin zat en raakte enthousiast over het zelf bouwen van technische projecten, onder andere toen ik mijn eerste robotarm in elkaar zette. Naarmate ik ouder werd, ontwikkelde ik een passie voor elektronica, virtual reality, game development en motion capture. Mijn favoriete videogame, Detroit: Become Human (van Quantic Dream), inspireerde me om zelf interactieve ervaringen te creëren waarin technologie en beleving samenkomen. Momenteel werk ik aan projecten met motion capture in Unreal Engine en Unity, microcontrollers zoals Arduino en ESP32, PCB-ontwerp met KiCad, en (VR) Games op mijn opleiding. Ik blijf graag experimenteren met nieuwe technieken en uitdagingen om mijn kennis en vaardigheden verder te ontwikkelen."
+    },
+    "education": {
+      "title": "Mijn opleiding en ervaring",
+      "text": "Ik ben momenteel derdejaars student XR (Extended Reality) aan het Grafisch Lyceum Utrecht, waar ik me richt op interactieve media en technologie. Tijdens mijn opleiding heb ik ervaring opgedaan met onder andere 3D-modellering, animatie, programmeren en het ontwikkelen van interactieve ervaringen. Ik houd me veel bezig met programmeren in C# voor Unity en C++ voor Unreal Engine en de Arduino IDE. Mijn meeste ervaring ligt bij Unity en C#, terwijl ik daarnaast veel experimenteer met C++ op het gebied van game development, elektronica en microcontrollers. Naast mijn opleiding werk ik aan eigen projecten, waarmee ik mijn technische en creatieve vaardigheden blijf uitbreiden."
+    }
+  },
+  "footer": {
+    "rights": "Alle rechten voorbehouden."
+  },
+  "about": {
+    "title": "Over mij",
+    "story": "Mijn Verhaal",
+    "long": "Ik ben Marijn van Veggel, een gedreven XR Software Developer student op het Grafisch Lyceum Utrecht, met een passie voor het combineren van technologie en creativiteit. Ik haal er plezier uit om ideeën om te zetten in interactieve ervaringen en technische uitdagingen op te lossen. Met een praktische en nieuwsgierige instelling experimenteer ik graag met nieuwe technieken en zoek ik naar innovatieve manieren om software en hardware samen te brengen. Ik blijf mezelf uitdagen om nieuwe vaardigheden te ontwikkelen en mijn ideeën om te zetten in projecten die mensen kunnen beleven.",
+    "softSkills": [
+      "Samenwerking met designers",
+      "Feedback geven & ontvangen + verwerken",
+      "Probleemoplossend denken",
+      "Creatief denken",
+      "Communicatie & Presentatie"
+    ],
+    "hardSkills": [
+      "Unity & XR Interaction Toolkit",
+      "C# Scripting",
+      "Git & Version Control",
+      "Embedded Systems / Microcontrollers programming",
+      "Rokoko MoCap & Animation"
+    ]
+  },
+  "contact": {
+    "intro": "Interesse in samenwerking of gewoon een vraag? Neem gerust contact op!",
+    "direct": "Direct contact",
+    "directText": "Stuur me een email en ik reageer zo snel mogelijk.",
+    "findOnline": "Vind me online",
+    "github": "Bekijk mijn code en projecten",
+    "linkedin": "Connect met mij",
+    "itch": "Speel mijn games"
+  },
+  "projects": {
+    "title": "Mijn Projecten",
+    "tabSchool": "School",
+    "tabOwn": "Eigen",
+    "notFound": "Project niet gevonden"
+  },
+  "project": {
+    "view": "Bekijk Project →",
+    "about": "Over dit project",
+    "role": "Rol",
+    "timeline": "Tijdlijn",
+    "status": "Status",
+    "unknown": "Onbekend",
+    "schoolYear": "Schooljaar",
+    "previous": "Vorige",
+    "next": "Volgende"
+  },
+  "timeline": {
+    "desktopOnly": "Bekijk op desktop om een animatie te bouwen!",
+    "addLimbTooltip": "Voeg ledemaat toe om te animeren",
+    "title": "Animatie Stickman",
+    "length": "Lengte",
+    "add": "+ Toevoegen",
+    "addTrack": "Toevoeging ledemaat track",
+    "allAdded": "Alle ledematen zijn toegevoegd",
+    "playbackNote": "(Playback stopt automatisch bij bewerken)",
+    "selected": "Geselecteerd",
+    "addTrackToAnimate": "Voeg een track toe om te animeren",
+    "hint1": "Sleep ledenmaten naar verlangde pose.",
+    "hint2": "Voeg keyframes toe met de \"Keyframe\" knop of \"K\" toets.",
+    "hint3": "Speel af met de \"Play\" knop of spatiebalk.",
+    "tip": "Tip",
+    "tipSpace": "Spatie = Afspelen/Pauze.",
+    "tipKey": "K = Keyframe plaatsen op track."
+  }
+}

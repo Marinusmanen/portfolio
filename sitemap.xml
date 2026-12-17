@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://marijnvanveggel.com</loc>
-  </url>
+  <url><loc>https://marijnvanveggel.com/</loc></url>
+  <url><loc>https://marijnvanveggel.com/about</loc></url>
+  <url><loc>https://marijnvanveggel.com/projects</loc></url>
+  <url><loc>https://marijnvanveggel.com/contact</loc></url>
+  <url><loc>https://marijnvanveggel.com/projects/bumpyrush</loc></url>
+  <url><loc>https://marijnvanveggel.com/projects/vr-shooter</loc></url>
+  <url><loc>https://marijnvanveggel.com/projects/medieval-mimicry</loc></url>
+  <url><loc>https://marijnvanveggel.com/projects/control-panel</loc></url>
+  <url><loc>https://marijnvanveggel.com/projects/oasis</loc></url>
+  <url><loc>https://marijnvanveggel.com/projects/platformer</loc></url>
+  <url><loc>https://marijnvanveggel.com/projects/MMCR</loc></url>
+  <url><loc>https://marijnvanveggel.com/projects/PicoConsole</loc></url>
+  <url><loc>https://marijnvanveggel.com/projects/URRG</loc></url>
 </urlset>

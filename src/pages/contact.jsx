@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { siteConfig } from "../siteConfig";
 import { LanguageContext } from "../components/Language";
+import Seo from "../components/Seo";
 import { GitHub, LinkedIn, Itch, Envelope, ChevronRight } from "../components/icons/icons.jsx";
 
 export default function Contact() {
@@ -14,10 +15,11 @@ export default function Contact() {
 
   return (
     <div className="py-12 px-4">
+      <Seo title={t("seo.contact.title")} description={t("seo.contact.description")} />
       <div className="container mx-auto max-w-5xl">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold text-(--text) mb-4">Contact</h1>
+          <h1 className="text-4xl sm:text-5xl font-bold text-(--text) mb-4">Contact</h1>
           <p className="text-xl text-(--muted) max-w-2xl mx-auto">
             {t("contact.intro")}
           </p>
@@ -26,7 +28,7 @@ export default function Contact() {
         {/* Main Content */}
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Email CTA - Left/Top */}
-          <div className="lg:flex-1 bg-(--surface) rounded-lg border border-(--bordercolor) p-8 flex flex-col justify-center">
+          <div className="lg:flex-1 bg-(--surface) rounded-lg border border-(--bordercolor) p-6 sm:p-8 flex flex-col justify-center">
             <div className="mb-6">
               <div className="w-16 h-16 mx-auto lg:mx-0 mb-4 rounded-full bg-(--accent)/10 
                               flex items-center justify-center text-(--accent)">
@@ -45,8 +47,8 @@ export default function Contact() {
                          text-(--accent-text) rounded-lg font-semibold 
                          hover:bg-(--accent-hover) transition-colors"
             >
-              <Envelope className="w-5 h-5" />
-              {siteConfig.socials.email}
+              <Envelope className="w-5 h-5 shrink-0" />
+              <span className="min-w-0 break-all">{siteConfig.socials.email}</span>
             </a>
           </div>
 

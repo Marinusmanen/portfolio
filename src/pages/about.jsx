@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { siteConfig } from "../siteConfig";
 import { LanguageContext } from "../components/Language";
+import Seo from "../components/Seo";
 import { Download, Users, Tech } from "../components/icons/icons.jsx";
 
 export default function About() {
@@ -13,8 +14,9 @@ export default function About() {
 
   return (
     <div className="py-12 px-4">
+      <Seo title={t("seo.about.title")} description={t("seo.about.description")} />
       <div className="text-center mb-12">
-        <h1 className="text-5xl font-bold text-(--text) mb-4">{t("about.title")}</h1>
+        <h1 className="text-4xl sm:text-5xl font-bold text-(--text) mb-4">{t("about.title")}</h1>
         <p className="text-xl text-(--muted) max-w-2xl mx-auto">{t("home.tagline")}</p>
       </div>
 

@@ -12,6 +12,8 @@ import ProjectGallery from "../components/projects/ProjectGallery";
 import ProjectMechanics from "../components/projects/ProjectMechanics";
 import ProjectPrevNext from "../components/projects/ProjectPrevNext";
 import NotFound from "./NotFound";
+import Seo from "../components/Seo";
+import { siteConfig } from "../siteConfig";
 
 export default function ProjectPage() {
     const { projectId } = useParams();
@@ -46,6 +48,10 @@ export default function ProjectPage() {
 
     return (
         <div>
+            <Seo
+                title={`${project.title} | ${siteConfig.name}`}
+                description={project.tagline}
+            />
             <ProjectHeader project={project} />
             <ProjectInfo project={project} />
             <ProjectMechanics project={project} />

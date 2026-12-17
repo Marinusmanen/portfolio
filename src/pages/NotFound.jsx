@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { useContext } from "react";
 import { LanguageContext } from "../components/Language.jsx";
+import Seo from "../components/Seo";
+import { siteConfig } from "../siteConfig";
 
 const text = {
   nl: {
@@ -67,6 +69,7 @@ export default function NotFound() {
 
   return (
     <main className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
+      <Seo title={`${t.title} | ${siteConfig.name}`} noindex />
       <BrokenCircuit />
 
       <h1 className="mt-6 text-8xl sm:text-9xl font-bold tracking-tight text-(--text)">

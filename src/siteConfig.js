@@ -7,7 +7,7 @@ export const siteConfig = {
   tagline: "Ik ontwikkel interactieve XR-ervaringen met Unity en C#, met huidige uitgroei naar C++ projecten en Embedded System programming. Met een passie voor animatie en MoCap breng ik digitale werelden en personages tot leven. Van de eerste regel code tot beweging vastgelegd met het Rokoko MoCap-pak.",
   aboutImage: profilePic,
   TLTitle: "Bouw je eigen Animatie!",
-  cv: "portfolio/Media/CV_MvV.pdf",
+  cv: "/Media/CV_MvV.pdf",
 
   socials: {
     email: "marijn.v.veggel@gmail.com",

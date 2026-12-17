@@ -3,6 +3,7 @@ import { siteConfig } from "../siteConfig";
 import TimeLineDragger from "../components/UnityTimeLine";
 import { HeroDecor, TraceDivider } from "../components/Decor.jsx";
 import { LanguageContext } from "../components/Language";
+import Seo from "../components/Seo";
 import Foto2 from "../pictures/Foto_Portfolio2.webp";
 import Foto3 from "../pictures/Foto_Portfolio3.webp";
 
@@ -11,6 +12,8 @@ export default function Home() {
 
   return (
     <div>
+      <Seo title={t("seo.home.title")} description={t("seo.home.description")} />
+
       {/* Hero Section */}
       <section className="relative py-24 px-4 overflow-hidden">
         {/* Decorations: PCB traces, VR grid, mocap / electronics / code / VR drawings */}
@@ -29,7 +32,7 @@ export default function Home() {
           />
 
           {/* Naam en Rol */}
-          <h1 className="text-5xl font-bold text-(--text) mb-2">
+          <h1 className="text-4xl sm:text-5xl font-bold text-(--text) mb-2">
             {siteConfig.name}
           </h1>
           <p className="text-xl text-(--accent) font-medium mb-4">

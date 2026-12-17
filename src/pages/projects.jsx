@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import ProjectCard from "../components/ProjectCard";
 import { LanguageContext } from "../components/Language";
+import Seo from "../components/Seo";
 import { localizeProject } from "../utils/localizeProject";
 
 // Twee losse bronbestanden, met elk hun eigen Engelse overlay
@@ -22,6 +23,7 @@ export default function Projects() {
 
   return (
     <main className="container mx-auto px-4 py-12">
+      <Seo title={t("seo.projects.title")} description={t("seo.projects.description")} />
       <h1 className="text-4xl font-bold text-center mb-12 text-(--text)">
         {t("projects.title")}
       </h1>

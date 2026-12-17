@@ -65,10 +65,10 @@ export default function LanguageSwitcher() {
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="flex items-center gap-2 px-3 py-1 border border-(--bordercolor) rounded hover:bg-(--surface-hover) transition-colors"
+        className="flex items-center gap-2 px-2 sm:px-3 py-1 border border-(--bordercolor) rounded hover:bg-(--surface-hover) transition-colors"
       >
         <current.Flag className="w-6 h-4 rounded-sm shadow-sm" />
-        <span className="text-sm font-semibold">{current.short}</span>
+        <span className="hidden sm:inline text-sm font-semibold">{current.short}</span>
         <svg
           viewBox="0 0 20 20"
           className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`}

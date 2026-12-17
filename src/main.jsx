@@ -1,9 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
+import { HelmetProvider } from "react-helmet-async";
 import { LanguageProvider } from "./components/Language.jsx";
-
 import App from "./App";
 import Home from "./pages/home";
 import About from "./pages/about";
@@ -16,6 +15,7 @@ import "./index.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
+  <HelmetProvider>
     <LanguageProvider>
       <BrowserRouter>
         <Routes>
@@ -30,5 +30,6 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         </Routes>
       </BrowserRouter>
     </LanguageProvider>
+  </HelmetProvider>
   </React.StrictMode>
 );

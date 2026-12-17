@@ -83,5 +83,23 @@
     "tip": "Tip",
     "tipSpace": "Spatie = Afspelen/Pauze.",
     "tipKey": "K = Keyframe plaatsen op track."
+  },
+  "seo": {
+    "home": {
+      "title": "Marijn van Veggel | XR Software Developer",
+      "description": "Portfolio van Marijn van Veggel, XR Software Developer: Unity- en C#-projecten, VR, motion capture met Rokoko en embedded systems."
+    },
+    "about": {
+      "title": "Over mij | Marijn van Veggel",
+      "description": "Leer Marijn van Veggel kennen: XR Software Developer student met een passie voor Unity, motion capture en het combineren van software en hardware."
+    },
+    "projects": {
+      "title": "Projecten | Marijn van Veggel",
+      "description": "Bekijk de school- en eigen projecten van Marijn van Veggel, met onder andere Unity-games, VR, C++ en motion capture."
+    },
+    "contact": {
+      "title": "Contact | Marijn van Veggel",
+      "description": "Neem contact op met Marijn van Veggel voor samenwerking of vragen, of vind hem online op GitHub, LinkedIn en itch.io."
+    }
   }
 }

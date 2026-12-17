@@ -11,6 +11,7 @@ import ProjectInfo from "../components/projects/ProjectInfo";
 import ProjectGallery from "../components/projects/ProjectGallery";
 import ProjectMechanics from "../components/projects/ProjectMechanics";
 import ProjectPrevNext from "../components/projects/ProjectPrevNext";
+import NotFound from "./NotFound";
 
 export default function ProjectPage() {
     const { projectId } = useParams();
@@ -26,7 +27,7 @@ export default function ProjectPage() {
     const project = allProjects.projects.find(p => p.id === projectId);
 
     if (!project) {
-        return <div className="container mx-auto px-4 py-12 text-center">{t("projects.notFound")}</div>;
+        return <NotFound />;
     }
 
     // Find previous and next projects (with looping)

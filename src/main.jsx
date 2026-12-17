@@ -10,6 +10,7 @@ import About from "./pages/about";
 import Contact from "./pages/contact";
 import Projects from "./pages/projects";
 import ProjectPage from "./pages/projectpage";
+import NotFound from "./pages/NotFound";
 
 import "./index.css";
 
@@ -24,6 +25,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
             <Route path="contact" element={<Contact />} />
             <Route path="projects" element={<Projects />} />
             <Route path="projects/:projectId" element={<ProjectPage />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </HashRouter>

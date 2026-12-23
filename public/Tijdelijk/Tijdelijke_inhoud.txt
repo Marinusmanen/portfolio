@@ -110,4 +110,40 @@
         }
       ],
       "git": "https://github.com/GLU-CSD/replay-platformer-Rinus124"
+    },
+
+
+
+
+        {
+      "id": "RWW_demo",
+      "title": "Rocky's Wonderworld Demo",
+      "tagline": "Een Five Night's at Freddy's / The Joy of Creation: Reborn, Fan-Game",
+      "description": "Dit spel wilde ik al bouwen sinds dat ik een klein jongetje was. Het is een eigen gebouwde versie van The Joy of Creation: Reborn (TJoC:R) door Nikson en Five Night's at Freddy's (FNaF) door Scott Cawthon. In dit spel wordt je achtervolgt door een animatronic robot door een kinder speelplaats, om puzzels en mysteries op te lossen en erachter te komen waarom de animatronics zich zo gedragen. Het is een kat en muis horror spel gebasseerd op een fictief verhaal. Dit is een kleine side project en in ontwikkeling.",
+      "thumbnail": "/Pics/RRG/RRG_01.webp",
+      "youtube": "https://www.youtube.com/embed/pbGgv40nq3s",
+      "screenshots": [
+        "/Pics/RRG/RRG_01.webp",
+        "/Pics/RRG/RRG_02.webp"
+      ],
+      "tags": [
+        "Game Design",
+        "Enemy AI",
+        "Motion Capture",
+        "Unity",
+        "C#"
+      ],
+      "Status": "In Ontwikkeling",
+      "projectRole": "Gameplay Programmer",
+      "timeline": "-",
+      "mechanics": [
+        {
+          "subtitle": "Enemy AI die denkt als een mens",
+          "description": "De tegenstander kiest elke beurt of hij zichzelf of de speler schiet. Hij luistert naar elk schot via het OnShot-event van de revolver en telt knallen en clicks. In Deciding() schat hij daarmee de kans dat er in de volgende kamer een kogel zit: hoe hoger die kans, hoe eerder hij op de speler richt. Om hem menselijk te laten voelen maakt hij bewust fouten: hij raakt soms de tel kwijt, onthoudt het aantal kogels verkeerd, kiest af en toe op impuls, en zijn agressiviteit en lef zijn allemaal instelbaar in de Inspector. Daardoor speelt hij elke keer net anders en is hij niet perfect te voorspellen.",
+          "image": "/Pics/RRG/RRG_02.webp",
+          "file": "EnemyAIScript.cs",
+          "code": "using System.Collections.Generic;\nusing UnityEngine;\n\n// Menselijke AI\n// Werkt samen met GunMechanism.Fire() en GunMechanism.OnShot.\n// Volledig aanpasbaar!!\npublic class EnemyAIScript : MonoBehaviour\n{\n    private enum EnemyState { Idle, PickupGun, Deciding, ShootSelf, ShootPlayer, Death, GlockGun, ReturningGun }\n    [SerializeField] private EnemyState enemyState;\n\n    [Header(\"References\")]\n    [SerializeField] private Animator animator;\n    [SerializeField] private GunMechanism gun;\n    [SerializeField] private PickupGun pickupGun;\n    [SerializeField] private CardsDispence cardsDispence;\n    [SerializeField] private Dodge DodgeScript;\n\n    [Header(\"Tempo & Feel\")]\n    [SerializeField] private Vector2 thinkTimeRange = new Vector2(3.0f, 4.0f);\n    [SerializeField, Tooltip(\"Kans dat de AI 'de tel kwijtraakt' per beurt\")]\n    private float loseCountChance = 0.18f;\n    [SerializeField, Tooltip(\"Kans dat hij gewoon random kiest (impuls)\")]\n    private float randomChoiceChance = 0.10f;\n\n    [Header(\"Menselijke fouten\")]\n    [SerializeField, Tooltip(\"0 = perfect tellen, 1 = sterke vergeetachtigheid\")]\n    private float misrememberStrength = 0.30f;\n    [SerializeField, Tooltip(\"Maximaal hoeveel schoten hij mis-telt wanneer hij de tel kwijtraakt\")]\n    private int maxShotMiscount = 1;\n    [SerializeField, Tooltip(\"Met deze kans corrigeert hij zijn bullet telling met 1 (verkeerd onthouden)\")]\n    private float miscountBulletChance = 0.25f;\n\n    [Header(\"Speelstijl\")]\n    [SerializeField, Tooltip(\"> 0.5 = agressiever (eerder speler schieten bij hoge kogelkans)\")]\n    private float aggressiveness = 0.60f;\n    [SerializeField, Tooltip(\"Bij kogelkans onder deze drempel durft hij eerder zichzelf te schieten\")]\n    private float selfRiskThreshold = 0.28f;\n\n    //interne state\n    private float stateTimer;\n    private System.Random rng;\n\n    //AI-belangrijke counters\n    private int pullsSinceLoad;           // aantal beurten (schotpogingen) sinds reload (of begin)\n    private int bulletsHeardFired;        // aantal knallen waargenomen\n    private int clicksHeard;              // aantal clicks waargenomen\n    private int initialBullets;           // beginwaarde (van de gun), aangenomen bekend\n    private bool lastShotWasBullet;\n\n    private bool CheckDecideAnim;\n\n    // ... Start(), Update() (state machine) en animatie-events\n\n    private void Deciding()\n    {\n        Debug.Log(\"Enemy is Deciding\");\n\n        //random kiezen (impuls)\n        if (RandomValue() < randomChoiceChance)\n        {\n            bool shootPlayer = RandomValue() < 0.5f;\n            ChangeState(shootPlayer ? EnemyState.ShootPlayer : EnemyState.ShootSelf, 2.0f);\n            return;\n        }\n\n        //kansinschatting voor volgend schot\n        int total = gun != null ? gun.TotalChambers : 6;\n\n        //AI denkt te weten hoeveel schoten geweest zijn\n        int truePulls = gun != null ? gun.CurrentChamberIndex : pullsSinceLoad;\n        int pullsEstimate = truePulls;\n\n        //AI raakt tell kwijt (soms) (maxShotMiscount)\n        if (RandomValue() < loseCountChance)\n        {\n            int deltaPulls = rng.Next(-maxShotMiscount, maxShotMiscount + 1);\n            pullsEstimate = Mathf.Clamp(truePulls + deltaPulls, 0, total - 1);\n        }\n\n        //resterende chambers (AI schatting)\n        int remainingChambersEst = Mathf.Max(1, total - pullsEstimate);\n\n        //bullets schatting start - gehoord + kleine miscount\n        int estBullets = Mathf.Clamp(initialBullets - bulletsHeardFired, 0, total);\n        if (RandomValue() < miscountBulletChance)\n        {\n            int deltaB = rng.Next(-1, 2); //-1 tot 2 miscount chmabers\n            estBullets = Mathf.Clamp(estBullets + deltaB, 0, total);\n        }\n\n        //vergeet achtigheid huidige ronde\n        float pExact = Mathf.Clamp01(remainingChambersEst > 0 ? (float)estBullets / remainingChambersEst : 1f);\n        float pPrior = Mathf.Clamp01((float)initialBullets / total);\n        float p = Mathf.Lerp(pExact, pPrior, Mathf.Clamp01(misrememberStrength));\n\n        // mini-ruis\n        p = Mathf.Clamp01(p + RandomRange(-0.05f, 0.05f));\n\n        //beslissing shieten. p = hoog = schiet speler sneller / p = laag = schiet zichzelf\n        bool choosePlayer;\n        if (p < selfRiskThreshold)\n        {\n            choosePlayer = false; // self\n        }\n        else\n        {\n            //hoe hoger de kans, hoe sterker de drang om jou te kiezen\n            float bias = Mathf.Lerp(0.5f, 0.9f, Mathf.InverseLerp(selfRiskThreshold, 1f, p));\n            //agressiviteit duwt bias verder omhoog\n            bias = Mathf.Lerp(bias, 1f, Mathf.Clamp01(aggressiveness - 0.5f) * 2f);\n            choosePlayer = RandomValue() < bias;\n        }\n\n        ChangeState(choosePlayer ? EnemyState.ShootPlayer : EnemyState.ShootSelf, 2.0f);\n    }\n\n    // ... ShootSelf(), ShootPlayer(), Dodge-kaart check, Death()\n\n    // Event callback van GunMechanism\n    private void OnAnyShot(GunMechanism.ShotInfo info)\n    {\n        pullsSinceLoad++;\n        lastShotWasBullet = info.bulletFired;\n\n        if (info.bulletFired) bulletsHeardFired++;\n        else clicksHeard++;\n\n        //bij begin ronde, reset optioneel counters\n        if (gun != null && info.chamberIndexAfter == 0)\n        {\n            //het model kan dingen vergeten\n            pullsSinceLoad = 0;\n            clicksHeard = 0;\n\n            //een random kans dat AI shot count vergeet\n            if (RandomValue() < 0.25f)\n            {\n                bulletsHeardFired = Mathf.Max(0, bulletsHeardFired - 1);\n            }\n        }\n    }\n\n    //helpers\n    private float RandomValue() => (float)rng.NextDouble();\n    private float RandomRange(float a, float b) => a + (float)rng.NextDouble() * (b - a);\n}"
+        }
+      ],
+      "git": "https://github.com/Marinusmanen/RussianRoulette-Game"
     }

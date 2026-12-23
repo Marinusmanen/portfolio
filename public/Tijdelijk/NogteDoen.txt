@@ -4,7 +4,6 @@
 Rockys wonderworld toevoegen
 
 - nog afmaken:
-project russian roulette game
 Database project (school) !!! Alleen videos en screenshots toevoegen !!!
 
 - toevoegen:

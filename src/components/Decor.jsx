@@ -551,22 +551,19 @@ export function VrGrid() {
       viewBox={`0 0 ${W} ${H}`}
       preserveAspectRatio="none"
       className="absolute bottom-0 left-0 w-full h-24 text-(--accent) opacity-30 pointer-events-none"
+      style={{
+        // Fade from invisible (top) to visible (bottom). A CSS mask is much
+        // cheaper to paint than an SVG <mask> and avoids flicker.
+        maskImage: "linear-gradient(to bottom, transparent, black)",
+        WebkitMaskImage: "linear-gradient(to bottom, transparent, black)",
+      }}
       fill="none"
       stroke="currentColor"
       strokeWidth="1.5"
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient id="vr-grid-fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="white" stopOpacity="0" />
-          <stop offset="1" stopColor="white" stopOpacity="1" />
-        </linearGradient>
-        <mask id="vr-grid-mask">
-          <rect width={W} height={H} fill="url(#vr-grid-fade)" />
-        </mask>
-      </defs>
 
-      <g mask="url(#vr-grid-mask)">
+      <g>
         {verticals.map(([x1, y1, x2, y2], i) => (
           <line
             key={`v${i}`}
@@ -717,5 +714,43 @@ export function HeroDecor() {
         <ChipWithTraces className="w-36" />
       </div>
     </>
+  );
+}
+/* ------------------------------------------------------------------ */
+/*  Page header used on Projects, Skills & CV and Contact              */
+/* ------------------------------------------------------------------ */
+
+/* Title block with the hero background, VR grid and a small
+   terminal-style "prompt" line above the title. */
+export function PageHero({ prompt, title, subtitle, children }) {
+  return (
+    <section className="relative py-16 sm:py-20 px-4 overflow-hidden">
+      <HeroBackground />
+      <VrGrid />
+      <HeroGlow opacity={0.15} />
+
+      <div className="relative z-10 text-center">
+        {prompt && <p className="font-mono text-(--accent) mb-3">{`> ${prompt}`}</p>}
+        <h1 className="text-4xl sm:text-5xl font-bold text-(--text) mb-4">{title}</h1>
+        {subtitle && <p className="text-xl text-(--muted) max-w-2xl mx-auto">{subtitle}</p>}
+        {children}
+      </div>
+    </section>
+  );
+}
+
+/* Soft purple glow behind hero content. A radial gradient instead of a
+   CSS blur filter: looks the same, but doesn't flicker with black tiles
+   while the browser is busy (e.g. loading many images). */
+export function HeroGlow({ opacity = 0.2 }) {
+  return (
+    <div
+      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-120 h-120 rounded-full pointer-events-none"
+      style={{
+        opacity,
+        background: "radial-gradient(circle, var(--accent) 0%, transparent 65%)",
+      }}
+      aria-hidden="true"
+    />
   );
 }

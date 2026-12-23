@@ -10,14 +10,16 @@ import ProjectHeader from "../components/projects/ProjectHeader";
 import ProjectInfo from "../components/projects/ProjectInfo";
 import ProjectGallery from "../components/projects/ProjectGallery";
 import ProjectMechanics from "../components/projects/ProjectMechanics";
+import ProjectDatabase from "../components/projects/ProjectDatabase";
 import ProjectPrevNext from "../components/projects/ProjectPrevNext";
 import NotFound from "./NotFound";
 import Seo from "../components/Seo";
+import { TraceDivider } from "../components/Decor.jsx";
 import { siteConfig } from "../siteConfig";
 
 export default function ProjectPage() {
     const { projectId } = useParams();
-    const { lang, t } = useContext(LanguageContext);
+    const { lang } = useContext(LanguageContext);
 
     // Beide bestanden blijven gescheiden; hier worden ze alleen voor de prev/next-lijst samengevoegd
     const allProjects = {
@@ -54,7 +56,17 @@ export default function ProjectPage() {
             />
             <ProjectHeader project={project} />
             <ProjectInfo project={project} />
-            <ProjectMechanics project={project} />
+            {project.database && (
+                <>
+                    <TraceDivider />
+                    <ProjectDatabase project={project} />
+                </>
+            )}
+            {project.mechanics?.length > 0 && <TraceDivider />}
+            <div className="mt-8">
+                <ProjectMechanics project={project} />
+            </div>
+            <TraceDivider />
             <ProjectGallery project={project} />
             <ProjectPrevNext previous={previousProject} next={nextProject} />
         </div>   

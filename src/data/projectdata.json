@@ -1,6 +1,6 @@
 {
   "projects": [
-      {
+    {
       "id": "bumpyrush",
       "title": "BumpyRush",
       "logo": {
@@ -17,11 +17,11 @@
         "/Pics/BR/Screenshot3_BR.webp"
       ],
       "tags": [
+        "Online Multiplayer",
+        "Physics",
         "Unity",
         "C#",
-        "3D",
-        "Physics",
-        "Online Multiplayer"
+        "Gameplay Programming"
       ],
       "projectRole": "Gameplay Programmer",
       "timeline": "8 weken",
@@ -32,9 +32,9 @@
           "subtitle": "Bumpy Movement Script",
           "description": "Ik heb de taak op mij genomen om het uiterste van de physics-based controls te halen door een script te schrijven dat de beweging van de botsauto's regelt. Dit script maakt gebruik van Unity's physics engine om realistische acceleratie, remmen en sturen te simuleren, waardoor de voertuigen op een natuurlijke manier reageren op input van de speler en interacties met de omgeving.",
           "image": "/Pics/BR/BumpyShot1.webp",
-          "code": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\n/// <summary>\n/// Dit script regelt de beweging van de speler, inclusief acceleratie, remmen, sturen, driften en springen.\n/// Volledig gebaseerd op physics, met een focus op een arcade-achtige rijervaring.\n/// </summary>\npublic class Movement : MonoBehaviour\n{\n    [Header(\"Movement\")]\n    [SerializeField] private float speed = 20f;\n    [SerializeField] private float maxSpeed = 20f;\n    [SerializeField] private float jumpForce = 5f;\n    [SerializeField] private float throttleResponse = 5f;\n\n    [Header(\"Steering\")]\n    [SerializeField] private float turnSpeed = 120f;\n\n    [Header(\"Drift\")]\n    [SerializeField] private float driftFactor = 0.98f;\n    [SerializeField] private float extraDriftFactor = 0.995f;\n    [SerializeField] private float velocityRotateSpeed = 2f;\n    [SerializeField] private float extraDriftVelocityRotateSpeed = 0.5f;\n\n    [SerializeField] private float bounceDriftFactor = 0.996f;\n\n    [Header(\"Ground Check\")]\n    [SerializeField] private Grounded grounded;\n\n    [Header(\"StopMovements\")]\n    [SerializeField] private BounceFeatures stopMovement_Bounce;\n\n    [Header(\"Effects\")]\n    [SerializeField] private Transform JumpEffectPoint;\n\n    private Rigidbody rb3D;\n    private PlayerSFX playerSFX;\n    private PlayerEffects playerVFX;\n\n    private float driveInput;\n    private float steer;\n    private float smoothedThrottle;\n    private bool isExtraDrifting;\n\n    private void Awake()\n    {\n        rb3D = GetComponent<Rigidbody>();\n        playerSFX = GetComponent<PlayerSFX>();\n        playerVFX = GetComponent<PlayerEffects>();\n    }\n\n    // Vangt de input op voor gas geven (1) en achteruitrijden/remmen (-1)\n    public void OnDrive(InputAction.CallbackContext context)\n    {\n        driveInput = Mathf.Clamp(context.ReadValue<float>(), -1f, 1f);\n    }\n\n    // Vangt de input op voor sturen (links = -1, rechts = 1)\n    public void OnSteer(InputAction.CallbackContext context)\n    {\n        steer = context.ReadValue<float>();\n    }\n\n    // vangst input van drift knop\n    public void OnDrift(InputAction.CallbackContext context)\n    {\n        if (context.performed)\n        {\n            isExtraDrifting = true;\n        }\n        else if (context.canceled)\n        {\n            isExtraDrifting = false;\n        }\n    }\n\n    // FixedUpdate \n    private void FixedUpdate()\n    {\n        // Zorgt voor het geleidelijk optrekken en afremmen van de input (geen instant 0 naar 100)\n        smoothedThrottle = Mathf.Lerp(\n            smoothedThrottle,\n            driveInput,\n            throttleResponse * Time.fixedDeltaTime\n        );\n\n        HandleMovement();\n        HandleSteering();\n        ApplyDrift();\n    }\n\n    // MOVEMENT (Vooruit/achteruit)\n    private void HandleMovement()\n    {\n        // Stop de code direct als de auto in de lucht hangt of net ergens tegenaan is geBOBed :)\n        if (!grounded.isGrounded) return;\n\n        float currentThrottle = smoothedThrottle;\n\n        // Berekent hoe snel de auto momenteel vooruit (of achteruit) rijdt\n        float forwardSpeed = Vector3.Dot(rb3D.linearVelocity, transform.forward);\n\n        // Kracht toepassen op basis van de gas-input\n        if (Mathf.Abs(currentThrottle) > 0.01f)\n        {\n            // Snelheidslimiet controleren voor achteruitrijden\n            if (currentThrottle < 0f && forwardSpeed <= -maxSpeed * 0.5f)\n            {\n                return;\n            }\n            else\n            {\n                // Achteruitrijden gaat langzamer dan vooruitrijden\n                float reverseMultiplier = (currentThrottle < 0f) ? 0.3f : 1.0f;\n                rb3D.AddForce(transform.forward * currentThrottle * speed * reverseMultiplier, ForceMode.Acceleration);\n            }\n        }\n\n        if (stopMovement_Bounce != null && !stopMovement_Bounce.hasCollided)\n        {\n            Vector3 localVelocity = transform.InverseTransformDirection(rb3D.linearVelocity);\n            localVelocity.z = Mathf.Clamp(localVelocity.z, -maxSpeed * 0.5f, maxSpeed * 0.5f);\n            rb3D.linearVelocity = transform.TransformDirection(localVelocity);\n        }\n    }\n\n    // STUREN\n    private void HandleSteering()\n    {\n        // Berekent hoe snel de auto rijdt t.o.v. de topsnelheid (sturen werkt alleen als je rijdt)\n        float speedFactor = rb3D.linearVelocity.magnitude / maxSpeed;\n\n        if (speedFactor > 0.05f)\n        {\n            // Controleert of we vooruit of achteruit rijden, zodat het sturen omdraait bij achteruitrijden\n            float forwardSpeed = Vector3.Dot(rb3D.linearVelocity, transform.forward);\n            float directionSign = (forwardSpeed >= 0f) ? 1f : -1f;\n\n            // Berekent de rotatiehoek op basis van input, draaisnelheid en hoe snel de auto gaat\n            float rotationAmount =\n                steer *\n                turnSpeed *\n                speedFactor *\n                directionSign *\n                Time.fixedDeltaTime;\n\n            // Roteert het model van de auto\n            rb3D.MoveRotation(\n                rb3D.rotation *\n                Quaternion.Euler(0f, rotationAmount, 0f)\n            );\n\n            // Roteert de *bewegingsrichting* (velocity) mee, zodat de auto niet alleen draait maar ook die kant op gaat\n            Vector3 rotatedVelocity =\n                Quaternion.Euler(0f, rotationAmount, 0f) *\n                rb3D.linearVelocity;\n\n            float currentVelocityRotateSpeed = velocityRotateSpeed;\n            \n            // Checkt of de extra driftknop actief is, anders valt hij terug op de bounce of standaard waarde\n            if (isExtraDrifting)\n            {\n                currentVelocityRotateSpeed = extraDriftVelocityRotateSpeed;\n            }\n            else if (stopMovement_Bounce != null && stopMovement_Bounce.hasCollided)\n            {\n                // Verlaag de grip-rotatie\n                currentVelocityRotateSpeed = velocityRotateSpeed * 0.25f;\n            }\n\n            // Zorgt voor een soepele overgang tussen de oude richting en de nieuwe rijrichting\n            rb3D.linearVelocity = Vector3.Lerp(\n                rb3D.linearVelocity,\n                rotatedVelocity,\n                currentVelocityRotateSpeed * Time.fixedDeltaTime\n            );\n        }\n    }\n\n    // DRIFTEN (Zwaartekracht/Grip-simulatie)\n    private void ApplyDrift()\n    {\n        // Haalt de lokale snelheid op\n        Vector3 localVelocity = transform.InverseTransformDirection(rb3D.linearVelocity);\n\n        float currentDriftFactor = driftFactor;\n        \n        if (isExtraDrifting)\n        {\n            currentDriftFactor = extraDriftFactor;\n            playerVFX.PlayEffect(PlayerEffects.EffectType.Drift, JumpEffectPoint);\n        }\n        else if (stopMovement_Bounce != null && stopMovement_Bounce.hasCollided)\n        {\n            currentDriftFactor = bounceDriftFactor;\n        }\n        \n        // Hoe lager de factor, hoe sneller de auto stopt met slippen en grip krijgt.\n        localVelocity.x *= currentDriftFactor;\n\n        // Past de aangepaste snelheid weer toe op de Rigidbody\n        rb3D.linearVelocity = transform.TransformDirection(localVelocity);\n    }\n\n    // SPRINGEN\n    public void OnJump(InputAction.CallbackContext context)\n    {\n        // checks om te voorkomen dat de spleler springt\n        if (!context.performed) return;\n        if (!grounded.isGrounded) return;\n\n        // geft een directe fysieke impuls omhoog (de jump zelf)\n        rb3D.AddForce(\n            Vector3.up * jumpForce,\n            ForceMode.Impulse\n        );\n        \n        // jump VFX (expects a Transform)\n        playerVFX.PlayEffect(PlayerEffects.EffectType.Jump, JumpEffectPoint);\n\n        // jump sfx\n        playerSFX.PlayJumpSound();\n    }\n}"        }
-      ]
-      ,
+          "code": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\n/// <summary>\n/// Dit script regelt de beweging van de speler, inclusief acceleratie, remmen, sturen, driften en springen.\n/// Volledig gebaseerd op physics, met een focus op een arcade-achtige rijervaring.\n/// </summary>\npublic class Movement : MonoBehaviour\n{\n    [Header(\"Movement\")]\n    [SerializeField] private float speed = 20f;\n    [SerializeField] private float maxSpeed = 20f;\n    [SerializeField] private float jumpForce = 5f;\n    [SerializeField] private float throttleResponse = 5f;\n\n    [Header(\"Steering\")]\n    [SerializeField] private float turnSpeed = 120f;\n\n    [Header(\"Drift\")]\n    [SerializeField] private float driftFactor = 0.98f;\n    [SerializeField] private float extraDriftFactor = 0.995f;\n    [SerializeField] private float velocityRotateSpeed = 2f;\n    [SerializeField] private float extraDriftVelocityRotateSpeed = 0.5f;\n\n    [SerializeField] private float bounceDriftFactor = 0.996f;\n\n    [Header(\"Ground Check\")]\n    [SerializeField] private Grounded grounded;\n\n    [Header(\"StopMovements\")]\n    [SerializeField] private BounceFeatures stopMovement_Bounce;\n\n    [Header(\"Effects\")]\n    [SerializeField] private Transform JumpEffectPoint;\n\n    private Rigidbody rb3D;\n    private PlayerSFX playerSFX;\n    private PlayerEffects playerVFX;\n\n    private float driveInput;\n    private float steer;\n    private float smoothedThrottle;\n    private bool isExtraDrifting;\n\n    private void Awake()\n    {\n        rb3D = GetComponent<Rigidbody>();\n        playerSFX = GetComponent<PlayerSFX>();\n        playerVFX = GetComponent<PlayerEffects>();\n    }\n\n    // Vangt de input op voor gas geven (1) en achteruitrijden/remmen (-1)\n    public void OnDrive(InputAction.CallbackContext context)\n    {\n        driveInput = Mathf.Clamp(context.ReadValue<float>(), -1f, 1f);\n    }\n\n    // Vangt de input op voor sturen (links = -1, rechts = 1)\n    public void OnSteer(InputAction.CallbackContext context)\n    {\n        steer = context.ReadValue<float>();\n    }\n\n    // vangst input van drift knop\n    public void OnDrift(InputAction.CallbackContext context)\n    {\n        if (context.performed)\n        {\n            isExtraDrifting = true;\n        }\n        else if (context.canceled)\n        {\n            isExtraDrifting = false;\n        }\n    }\n\n    // FixedUpdate \n    private void FixedUpdate()\n    {\n        // Zorgt voor het geleidelijk optrekken en afremmen van de input (geen instant 0 naar 100)\n        smoothedThrottle = Mathf.Lerp(\n            smoothedThrottle,\n            driveInput,\n            throttleResponse * Time.fixedDeltaTime\n        );\n\n        HandleMovement();\n        HandleSteering();\n        ApplyDrift();\n    }\n\n    // MOVEMENT (Vooruit/achteruit)\n    private void HandleMovement()\n    {\n        // Stop de code direct als de auto in de lucht hangt of net ergens tegenaan is geBOBed :)\n        if (!grounded.isGrounded) return;\n\n        float currentThrottle = smoothedThrottle;\n\n        // Berekent hoe snel de auto momenteel vooruit (of achteruit) rijdt\n        float forwardSpeed = Vector3.Dot(rb3D.linearVelocity, transform.forward);\n\n        // Kracht toepassen op basis van de gas-input\n        if (Mathf.Abs(currentThrottle) > 0.01f)\n        {\n            // Snelheidslimiet controleren voor achteruitrijden\n            if (currentThrottle < 0f && forwardSpeed <= -maxSpeed * 0.5f)\n            {\n                return;\n            }\n            else\n            {\n                // Achteruitrijden gaat langzamer dan vooruitrijden\n                float reverseMultiplier = (currentThrottle < 0f) ? 0.3f : 1.0f;\n                rb3D.AddForce(transform.forward * currentThrottle * speed * reverseMultiplier, ForceMode.Acceleration);\n            }\n        }\n\n        if (stopMovement_Bounce != null && !stopMovement_Bounce.hasCollided)\n        {\n            Vector3 localVelocity = transform.InverseTransformDirection(rb3D.linearVelocity);\n            localVelocity.z = Mathf.Clamp(localVelocity.z, -maxSpeed * 0.5f, maxSpeed * 0.5f);\n            rb3D.linearVelocity = transform.TransformDirection(localVelocity);\n        }\n    }\n\n    // STUREN\n    private void HandleSteering()\n    {\n        // Berekent hoe snel de auto rijdt t.o.v. de topsnelheid (sturen werkt alleen als je rijdt)\n        float speedFactor = rb3D.linearVelocity.magnitude / maxSpeed;\n\n        if (speedFactor > 0.05f)\n        {\n            // Controleert of we vooruit of achteruit rijden, zodat het sturen omdraait bij achteruitrijden\n            float forwardSpeed = Vector3.Dot(rb3D.linearVelocity, transform.forward);\n            float directionSign = (forwardSpeed >= 0f) ? 1f : -1f;\n\n            // Berekent de rotatiehoek op basis van input, draaisnelheid en hoe snel de auto gaat\n            float rotationAmount =\n                steer *\n                turnSpeed *\n                speedFactor *\n                directionSign *\n                Time.fixedDeltaTime;\n\n            // Roteert het model van de auto\n            rb3D.MoveRotation(\n                rb3D.rotation *\n                Quaternion.Euler(0f, rotationAmount, 0f)\n            );\n\n            // Roteert de *bewegingsrichting* (velocity) mee, zodat de auto niet alleen draait maar ook die kant op gaat\n            Vector3 rotatedVelocity =\n                Quaternion.Euler(0f, rotationAmount, 0f) *\n                rb3D.linearVelocity;\n\n            float currentVelocityRotateSpeed = velocityRotateSpeed;\n            \n            // Checkt of de extra driftknop actief is, anders valt hij terug op de bounce of standaard waarde\n            if (isExtraDrifting)\n            {\n                currentVelocityRotateSpeed = extraDriftVelocityRotateSpeed;\n            }\n            else if (stopMovement_Bounce != null && stopMovement_Bounce.hasCollided)\n            {\n                // Verlaag de grip-rotatie\n                currentVelocityRotateSpeed = velocityRotateSpeed * 0.25f;\n            }\n\n            // Zorgt voor een soepele overgang tussen de oude richting en de nieuwe rijrichting\n            rb3D.linearVelocity = Vector3.Lerp(\n                rb3D.linearVelocity,\n                rotatedVelocity,\n                currentVelocityRotateSpeed * Time.fixedDeltaTime\n            );\n        }\n    }\n\n    // DRIFTEN (Zwaartekracht/Grip-simulatie)\n    private void ApplyDrift()\n    {\n        // Haalt de lokale snelheid op\n        Vector3 localVelocity = transform.InverseTransformDirection(rb3D.linearVelocity);\n\n        float currentDriftFactor = driftFactor;\n        \n        if (isExtraDrifting)\n        {\n            currentDriftFactor = extraDriftFactor;\n            playerVFX.PlayEffect(PlayerEffects.EffectType.Drift, JumpEffectPoint);\n        }\n        else if (stopMovement_Bounce != null && stopMovement_Bounce.hasCollided)\n        {\n            currentDriftFactor = bounceDriftFactor;\n        }\n        \n        // Hoe lager de factor, hoe sneller de auto stopt met slippen en grip krijgt.\n        localVelocity.x *= currentDriftFactor;\n\n        // Past de aangepaste snelheid weer toe op de Rigidbody\n        rb3D.linearVelocity = transform.TransformDirection(localVelocity);\n    }\n\n    // SPRINGEN\n    public void OnJump(InputAction.CallbackContext context)\n    {\n        // checks om te voorkomen dat de spleler springt\n        if (!context.performed) return;\n        if (!grounded.isGrounded) return;\n\n        // geft een directe fysieke impuls omhoog (de jump zelf)\n        rb3D.AddForce(\n            Vector3.up * jumpForce,\n            ForceMode.Impulse\n        );\n        \n        // jump VFX (expects a Transform)\n        playerVFX.PlayEffect(PlayerEffects.EffectType.Jump, JumpEffectPoint);\n\n        // jump sfx\n        playerSFX.PlayJumpSound();\n    }\n}"
+        }
+      ],
       "git": "https://github.com/jensmonne/BumpyRush",
       "itch": ""
     },
@@ -55,11 +55,11 @@
         "/Pics/SFD/Boss.webp"
       ],
       "tags": [
-        "Unity",
-        "C#",
         "VR",
+        "Enemy AI",
         "Physics",
-        "3D"
+        "Unity",
+        "C#"
       ],
       "projectRole": "Gameplay Programmer",
       "timeline": "4 weken",
@@ -72,8 +72,7 @@
           "image": "/Pics/SFD/Boss.webp",
           "code": "using System.Collections;\nusing Unity.VisualScripting;\nusing UnityEngine;\n\npublic class Boss : EnemyBehaviorBase \n{\n    KeyAndLock keyAndLock;\n    new Animation animation;\n    [SerializeField] private GameManager gameManager;\n    public Transform XRRigCamera;\n    public Transform rotatingBase;\n    public Transform rotatingEye;\n    private Quaternion targetBaseRotation;\n    private Quaternion targetEyeRotation;\n    [SerializeField] private float rotationSpeed = 2f;\n    [SerializeField] private GameObject Bossdeathsphere;\n\n    public GameObject bossEye;\n    private Animation bossEyeAnimation;\n\n    [SerializeField] private float minAttackInterval = 3f;\n    [SerializeField] private float maxAttackInterval = 6f;\n    [SerializeField] private GameObject laserPrefab;\n    [SerializeField] private Transform laserSpawnPoint;\n    [SerializeField] private ParticleSystem ParticlesSlam;\n    [SerializeField] private ParticleSystem ParticlesSlam2;\n    [SerializeField] private AudioSource BattleMusic;\n    [SerializeField] private AudioSource Ambience;\n    private EnemyHealth enemyHealth;\n\n    private float attackTimer;\n    private bool isAttacking = false;\n    private bool LaserAttacking = false;\n    public bool AttackingBossPossible = false;\n    public bool BossStartingup = false;\n    public bool BossWaveActive = false;\n    public bool BossbattlestartAudio = false;\n    public bool BossbattleAudioON = false;\n    public bool Bossdead = false;\n    private enum AttackType { Slam, Laser }\n\n    public bool BossIsAwake;\n    public bool BossIsIdle;\n\n    protected override void Start()\n    {\n        animation = GetComponent<Animation>();\n        bossEyeAnimation = bossEye.GetComponent<Animation>();\n        enemyHealth = GetComponent<EnemyHealth>();\n\n        BossIsAwake = false;\n        BossIsIdle = false;\n        BossStartingup = false;\n        BossWaveActive = false;\n        BossbattlestartAudio = false;        \n        BossbattleAudioON = false;\n        Bossdead = false;\n        attackTimer = Random.Range(minAttackInterval, maxAttackInterval);\n        Bossdeathsphere.SetActive(false);\n\n        if (enemyHealth == null)\n        {\n            Debug.LogError(\"EnemyHealth component not found on Boss object.\");\n        }\n    }\n\n    public override void idle()\n    {\n        BossIsIdle = true;\n    }\n\n    public override void attack()\n    {\n        AttackType attackType = (Random.value < 0.5f) ? AttackType.Laser : AttackType.Slam;\n        StartCoroutine(PerformAttack(attackType));\n    }\n\n    public override void wondering()\n    {\n        currentState= BotBase.Attack;\n    }\n\n    public override void Startup()\n    {\n        Debug.Log(\"boss startup word aangeroepen\");\n        if (BossStartingup)\n        {\n            animation.Play(\"Boss_WakesUp\");\n            StartCoroutine(WaitforStartup());\n        }\n    }\n\n    public void BossAwake()\n    {\n        BossIsAwake = true;\n        ChangeState(BotBase.Idle);\n    }\n\n    public override void DoChase()\n    {\n        ChangeState(BotBase.Attack);\n    }\n\n    protected override void Update()\n    {\n        if(BossbattlestartAudio)\n        {\n            if(!BossbattleAudioON)\n            {\n                BattleMusic.Play();\n                BattleMusic.loop = true;\n                BossbattleAudioON = true;\n            }\n        }\n\n        if (!LaserAttacking && BossWaveActive && !Bossdead)\n        {\n            bossEyeAnimation.Play(\"BossEye_Active\");\n        }\n\n        if (!BossIsIdle || Bossdead) return;\n\n        animation.Play(\"Boss_Idle\");\n\n        if (XRRigCamera != null && rotatingBase != null)\n        {\n            Vector3 targetPosition = XRRigCamera.position;\n            targetPosition.y = rotatingBase.position.y;\n\n            Vector3 direction = targetPosition - rotatingBase.position;\n\n            if (direction.sqrMagnitude > 0.001f)\n            {\n                Quaternion lookRotation = Quaternion.LookRotation(direction);\n                Vector3 euler = lookRotation.eulerAngles;\n                targetBaseRotation = Quaternion.Euler(-90f, euler.y + 180f, 0f);\n            }\n\n            if (!isAttacking)\n            {\n                rotatingBase.rotation = Quaternion.Slerp(rotatingBase.rotation, targetBaseRotation, Time.deltaTime * rotationSpeed);\n            }\n\n            if (rotatingEye != null)\n            {\n                Quaternion eyeLook = Quaternion.LookRotation(XRRigCamera.position - rotatingEye.position);\n                targetEyeRotation = eyeLook;\n\n                if (!isAttacking)\n                {\n                    rotatingEye.rotation = Quaternion.Slerp(rotatingEye.rotation, targetEyeRotation, Time.deltaTime * rotationSpeed);\n                }\n            }\n        }\n\n        if(BossWaveActive)\n        {\n            attackTimer -= Time.deltaTime;\n        }\n\n        if (attackTimer > 0f) return;\n\n        BossIsIdle = false;\n        attack();\n    }\n\n    private void FireLaser()\n    {\n        if (laserPrefab != null && laserSpawnPoint != null)\n        {\n            GameObject laserInstance = Instantiate(laserPrefab, laserSpawnPoint.position, laserSpawnPoint.rotation);\n        }\n    }\n\n    public void BossDead()\n    {\n        Debug.Log(\"Boss is dead!1\");\n\n        if (!Bossdead)\n        {\n            Bossdeathsphere.SetActive(true);\n            Debug.Log(\"Boss is dead!2\");\n            Bossdead = true;\n            BossIsAwake = false;\n            BossIsIdle = false;\n            BossStartingup = false;\n            BossbattlestartAudio = false;\n            BossbattleAudioON = false;\n\n            AudioManager.Instance.audioClips[10].Stop();\n            AudioManager.Instance.audioClips[8].Stop();\n\n            if (BattleMusic != null && BattleMusic.isPlaying)\n            {\n                BattleMusic.Stop();\n                Ambience.Play();\n            }\n        \n            bossEyeAnimation.Play(\"BossEye_Destruct\");\n            animation.Play(\"Boss_destruct\");\n            AudioManager.Instance.audioClips[11].Play();\n            gameManager.Bossisdead();\n            ShowObjective.instance.ShowObjectiveCanvas(7);\n        }\n    }\n\n    private IEnumerator PerformAttack(AttackType attackType)\n    {\n        isAttacking = true;\n\n        switch (attackType)\n        {\n            case AttackType.Slam:\n                animation.Play(\"Boss_Slam\");\n                AudioManager.Instance.audioClips[8].Play();\n                yield return new WaitForSeconds(3.5f);\n                ParticlesSlam.Play();\n                ParticlesSlam2.Play();\n                AttackingBossPossible = true;\n                yield return new WaitForSeconds(5.3f);\n                break;\n\n            case AttackType.Laser:\n                if (bossEyeAnimation != null)\n                {\n                    bossEyeAnimation.Play(\"BossEye_ChargeforLaser\");\n                    AudioManager.Instance.audioClips[10].Play();\n                    LaserAttacking = true;\n                }\n                yield return new WaitForSeconds(5.2f);\n\n                FireLaser();\n\n                break;\n        }\n\n        if(Bossdead)\n        {\n            BossIsIdle = false;\n            BossIsAwake = false;\n            BossStartingup = false;\n            BossWaveActive = false;\n            BossbattlestartAudio = false;\n            BossbattleAudioON = false;\n        }\n        else\n        {\n            attackTimer = Random.Range(minAttackInterval, maxAttackInterval);\n            isAttacking = false;\n            LaserAttacking = false;\n            AttackingBossPossible = false;\n            BossIsIdle = true;\n        }\n    }\n\n    private IEnumerator WaitforStartup()\n    {\n        Debug.Log(\"boss waitfor startup startup word aangeroepen\");\n        BossWaveActive = true;\n        var enemies = new System.Collections.Generic.List<GameObject>();\n        enemies.AddRange(GameObject.FindGameObjectsWithTag(\"Light\"));\n        enemies.AddRange(GameObject.FindGameObjectsWithTag(\"Medium\"));\n        enemies.AddRange(GameObject.FindGameObjectsWithTag(\"Heavy\"));\n        Ambience.Stop();\n        foreach (GameObject enemy in enemies)\n        {\n            if (enemy != this.gameObject)\n            {\n                enemy.SetActive(false);\n            }\n        }\n        AudioManager.Instance.audioClips[9].Play();\n        yield return new WaitForSeconds(9.8f);\n        BossbattlestartAudio = true;\n        idle();\n    }\n}\n"
         }
-      ]
-      ,
+      ],
       "git": "https://github.com/GLU-CSD/vr-shooter-team-20-monitor",
       "itch": "https://xanoblade404.itch.io/syndrome-fever-dream"
     },
@@ -91,17 +90,17 @@
         "https://youtube.com/embed/GgkLVMfTti4",
         "https://youtube.com/embed/K7YQoazg_d0"
       ],
-        
       "screenshots": [
         "/Pics/MM/Foto1.webp",
         "/Pics/MM/Thumbnail.webp",
         "/Pics/MM/Foto2.webp"
       ],
       "tags": [
+        "Motion Capture",
+        "VR",
+        "Rokoko",
         "Unity",
-        "C#",
-        "MoCap",
-        "VR"
+        "C#"
       ],
       "projectRole": "XR Motion Capture Interaction Designer",
       "timeline": "4 weken",
@@ -128,10 +127,10 @@
         "/Pics/Konsole/Thumbnail_Konsole.webp"
       ],
       "tags": [
-        "Unity",
-        "C#",
         "Arduino",
         "Serial Communication",
+        "Hardware Integration",
+        "Unity",
         "C++"
       ],
       "projectRole": "Setup & Interaction builder",
@@ -147,7 +146,301 @@
         }
       ]
     },
+    {
+      "id": "Database-VR",
+      "title": "Database VR Games (Wyvern Glide / Race-n-Rally)",
+      "tagline": "Twee VR games met unieke Database en beide YawVR stoel support.",
+      "description": "Deze twee projecten zijn gemaakt voor de opendagen op het GLU. Het zijn VR games waarin je in de ene een Wyvern bestuurt en door een canyon moet vliegen en de andere waar je met een Rally auto over een cross-baan rijdt. Beide projecten bevatten een database runnend op een Raspberry Pi 5 die de scores van spelers opslaat, evenals een webinterface waarmee scores kunnen worden bekeken en beheerd. \n\n De YawVR stoel voegt een extra laag van immersie toe door fysieke bewegingen te vertalen naar de games. Mijn taak in beide projecten was het opzetten van de database en het ontwikkelen van de webinterface, zodat scores efficiënt kunnen worden opgeslagen en weergegeven. Dit is gedaan met PostgreSQL voor de database en React voor de webinterface. Het project heeft me waardevolle ervaring gegeven in full-stack ontwikkeling en het integreren van hardware met software.",
+      "thumbnail": "/Pics/WG_RR/WG_RR-Foto1.webp",
+      "youtube": [],
+      "screenshots": [],
+      "tags": [
+        "SQL",
+        "WebInterface",
+        "Database",
+        "Unity",
+        "C#"
+      ],
+      "projectRole": "Database manager",
+      "timeline": "8 weken",
+      "Status": "Speelbaar",
+      "year": "Jaar 3, Kwartaal 1",
+      "database": {
+        "engine": "PostgreSQL · Prisma ORM",
+        "tables": [
+          {
+            "name": "Client",
+            "note": "Eén opstelling met eigen admins, spelers en games. Zo kunnen meerdere opstellingen dezelfde database delen.",
+            "columns": [
+              {
+                "name": "id",
+                "type": "Int",
+                "key": "pk"
+              },
+              {
+                "name": "name",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "name": "Admin",
+            "note": "Login voor de webinterface. Het wachtwoord wordt alleen als bcrypt-hash opgeslagen, nooit als tekst.",
+            "columns": [
+              {
+                "name": "id",
+                "type": "Int",
+                "key": "pk"
+              },
+              {
+                "name": "username",
+                "type": "String",
+                "key": "unique"
+              },
+              {
+                "name": "passwordHash",
+                "type": "String"
+              },
+              {
+                "name": "clientId",
+                "type": "Int",
+                "key": "fk",
+                "ref": "Client"
+              }
+            ]
+          },
+          {
+            "name": "Player",
+            "note": "Een speler die zich met zijn naam aanmeldt bij de stand.",
+            "columns": [
+              {
+                "name": "id",
+                "type": "Int",
+                "key": "pk"
+              },
+              {
+                "name": "name",
+                "type": "String"
+              },
+              {
+                "name": "clientId",
+                "type": "Int",
+                "key": "fk",
+                "ref": "Client"
+              }
+            ]
+          },
+          {
+            "name": "Game",
+            "note": "Wyvern Glide of Race-n-Rally. usesScore bepaalt of de ranglijst op score of alleen op tijd sorteert.",
+            "columns": [
+              {
+                "name": "id",
+                "type": "Int",
+                "key": "pk"
+              },
+              {
+                "name": "name",
+                "type": "String"
+              },
+              {
+                "name": "isOnline",
+                "type": "Boolean"
+              },
+              {
+                "name": "usesScore",
+                "type": "Boolean"
+              },
+              {
+                "name": "lastLeaderboardResetAt",
+                "type": "DateTime",
+                "nullable": true
+              },
+              {
+                "name": "clientId",
+                "type": "Int",
+                "key": "fk",
+                "ref": "Client"
+              }
+            ]
+          },
+          {
+            "name": "Leaderboard",
+            "note": "Een ranglijst. Bij een reset wordt de oude bewaard onder een naam en begint er een nieuwe, met 10 minuten cooldown.",
+            "columns": [
+              {
+                "name": "id",
+                "type": "Int",
+                "key": "pk"
+              },
+              {
+                "name": "number",
+                "type": "Int"
+              },
+              {
+                "name": "name",
+                "type": "String"
+              },
+              {
+                "name": "createdAt",
+                "type": "DateTime"
+              },
+              {
+                "name": "gameId",
+                "type": "Int",
+                "key": "fk",
+                "ref": "Game"
+              }
+            ]
+          },
+          {
+            "name": "GameSession",
+            "note": "Eén ronde: ACTIVE tijdens het spelen, FINISHED als hij klaar is. Is playerId leeg, dan is het een gastsessie.",
+            "columns": [
+              {
+                "name": "id",
+                "type": "Int",
+                "key": "pk"
+              },
+              {
+                "name": "status",
+                "type": "ACTIVE | FINISHED"
+              },
+              {
+                "name": "startedAt",
+                "type": "DateTime"
+              },
+              {
+                "name": "endedAt",
+                "type": "DateTime",
+                "nullable": true
+              },
+              {
+                "name": "clientId",
+                "type": "Int",
+                "key": "fk",
+                "ref": "Client"
+              },
+              {
+                "name": "playerId",
+                "type": "Int",
+                "key": "fk",
+                "ref": "Player",
+                "nullable": true
+              },
+              {
+                "name": "gameId",
+                "type": "Int",
+                "key": "fk",
+                "ref": "Game"
+              },
+              {
+                "name": "leaderboardId",
+                "type": "Int",
+                "key": "fk",
+                "ref": "Leaderboard"
+              }
+            ]
+          },
+          {
+            "name": "GameResult",
+            "note": "De score en tijd van een afgeronde ronde. sessionId is uniek, dus maximaal één resultaat per sessie.",
+            "columns": [
+              {
+                "name": "id",
+                "type": "Int",
+                "key": "pk"
+              },
+              {
+                "name": "score",
+                "type": "Int",
+                "nullable": true
+              },
+              {
+                "name": "time",
+                "type": "Float"
+              },
+              {
+                "name": "createdAt",
+                "type": "DateTime"
+              },
+              {
+                "name": "sessionId",
+                "type": "Int",
+                "key": "fk",
+                "ref": "GameSession"
+              }
+            ]
+          }
+        ],
+        "flow": [
+          {
+            "title": "Aanmelden",
+            "text": "De speler voert het game-wachtwoord en zijn naam in op de webinterface. Er komt een Player en een GameSession met status ACTIVE (of een gastsessie zonder speler).",
+            "code": "POST /player/start"
+          },
+          {
+            "title": "Unity weet wie er speelt",
+            "text": "De VR game vraagt de actieve sessie op, zodat de juiste naam in beeld komt.",
+            "code": "GET /player/active"
+          },
+          {
+            "title": "Ronde klaar",
+            "text": "Unity stuurt score en tijd. Er komt een GameResult en de sessie gaat naar FINISHED.",
+            "code": "POST /game/result"
+          },
+          {
+            "title": "Live ranglijst",
+            "text": "De webinterface haalt de ranglijst op, gesorteerd op score en daarna op tijd.",
+            "code": "GET /game/live"
+          }
+        ],
+        "migrations": [
+          {
+            "date": "16-09-2026",
+            "name": "init"
+          },
+          {
+            "date": "21-09-2026",
+            "name": "add_multi_client"
+          },
+          {
+            "date": "21-09-2026",
+            "name": "add_games"
+          },
+          {
+            "date": "29-09-2026",
+            "name": "add_leaderboards"
+          },
+          {
+            "date": "29-09-2026",
+            "name": "add_leaderboard_constraints"
+          },
+          {
+            "date": "26-10-2026",
+            "name": "allow_guest_sessions"
+          },
+          {
+            "date": "28-10-2026",
+            "name": "add_leaderboard_names_and_reset_cooldown"
+          }
+        ]
+      },
+      "mechanics": [
         {
+          "subtitle": "Game resultaat opslaan (REST API)",
+          "description": "Dit is de brug tussen de VR games en de database. Als een ronde klaar is, stuurt Unity de score en tijd naar deze route van onze Express + Prisma backend op de Raspberry Pi 5. De route controleert eerst of de gamesessie bestaat en nog actief is, zodat een resultaat nooit dubbel kan worden opgeslagen. Gastspelers worden netjes afgerond zonder dat er iets in de ranglijst komt, en de score wordt alleen bewaard als de game met score werkt (Race-n-Rally rijdt alleen op tijd). Daarna wordt de sessie op FINISHED gezet en verschijnt de speler direct op de live ranglijst in de webinterface.",
+          "file": "gameRoutes.ts",
+          "language": "typescript",
+          "code": "import { Router } from \"express\";\nimport prisma from \"./prisma.js\";\nimport { GameSessionStatus } from \"@prisma/client\";\n\nconst router = Router();\n\nrouter.post(\"/result\", async (request, response) => {\n    try {\n        const { sessionId, score, time } = request.body;\n\n        if (!sessionId || time === undefined) {\n            response.status(400).json({\n                message: \"sessionId en time zijn verplicht.\",\n            });\n            return;\n        }\n\n        const gameSession = await prisma.gameSession.findUnique({\n            where: {\n                id: sessionId,\n            },\n            include: {\n                game: true,\n                player: true,\n            },\n        });\n\n        if (!gameSession) {\n            response.status(404).json({\n                message: \"Game session niet gevonden.\",\n            });\n            return;\n        }\n\n        if (gameSession.playerId === null) {\n            await prisma.gameSession.update({\n                where: {\n                    id: sessionId,\n                },\n                data: {\n                    status: GameSessionStatus.FINISHED,\n                    endedAt: new Date(),\n                },\n            });\n\n            response.status(200).json({\n                message: \"Gastsessie afgerond. Geen resultaat opgeslagen.\",\n                isGuest: true,\n            });\n            return;\n        }\n\n        if (!gameSession.player) {\n            response.status(409).json({\n                message: \"Deze sessie heeft geen geldige speler.\",\n            });\n            return;\n        }\n\n        if (gameSession.status !== GameSessionStatus.ACTIVE) {\n            response.status(409).json({\n                message: \"Deze gamesessie is al afgerond.\",\n            });\n            return;\n        }\n\n        const gameResult = await prisma.gameResult.create({\n            data: {\n                sessionId,\n                score: gameSession.game.usesScore ? score : null,\n                time,\n            },\n        });\n\n        await prisma.gameSession.update({\n            where: {\n                id: sessionId,\n            },\n            data: {\n                status: GameSessionStatus.FINISHED,\n                endedAt: new Date(),\n            },\n        });\n\n        response.status(201).json({\n            message: \"Game resultaat opgeslagen.\",\n            player: gameSession.player.name,\n            result: gameResult,\n        });\n    } catch (error) {\n        console.error(error);\n\n        response.status(500).json({\n            message: \"Game resultaat kon niet worden opgeslagen.\",\n        });\n    }\n});\n\n// ... /ranking, /live, /reset-leaderboard\n\nexport default router;"
+        }
+      ],
+      "git": [
+        "https://github.com/Daangulitz/Wyvern-Glide/tree/WebInterface",
+        "https://github.com/Daangulitz/Wyvern-Glide"
+      ]
+    },
+    {
       "id": "oasis",
       "title": "OASIS",
       "tagline": "Een interactief Maestro game",
@@ -160,10 +453,11 @@
         "/Pics/OASIS/OASIS_Foto3.webp"
       ],
       "tags": [
-        "C#",
+        "Hardware Integration",
+        "UDP Networking",
+        "Interactive Lighting",
         "Unity",
-        "Data Streaming",
-        "UDP"
+        "C#"
       ],
       "projectRole": "Unity (Hardware) Developer",
       "timeline": "4 weken",
@@ -194,10 +488,11 @@
         "/Pics/FB/FB_MainMenu.webp"
       ],
       "tags": [
+        "Local Multiplayer",
+        "Motion Capture",
+        "Enemy AI",
         "Unity",
-        "C#",
-        "MoCap Animation",
-        "Multiplayer"
+        "C#"
       ],
       "projectRole": "Game Developer",
       "timeline": "8 weken",

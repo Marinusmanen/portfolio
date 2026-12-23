@@ -10,11 +10,7 @@
       "screenshots": [
         "/Pics/MMCR/foto1_MMCR.webp"
       ],
-      "tags": [
-        "C++",
-        "Software Application",
-        "Data Streaming"
-      ],
+      "tags": ["Motion Capture", "UDP Networking", "C++", "OpenGL", "ImGui"],
       "projectRole": "Programmeur",
       "timeline": "-",
       "Status": "In Ontwikkeling",
@@ -43,11 +39,7 @@
         "/Pics/RConsole/Console_04.webp",
         "/Pics/RConsole/Console_05.webp"
       ],
-      "tags": [
-        "C++",
-        "Embedded Systems",
-        "Hardware Interfacing"
-      ],
+      "tags": ["Embedded Systems", "Raspberry Pi Pico", "Hardware Integration", "C++", "Low-level Programming"],
       "projectRole": "Embedded Systems Developer",
       "timeline": "-",
       "Status": "In Ontwikkeling",
@@ -72,11 +64,7 @@
         "/Pics/RRG/RRG_01.webp",
         "/Pics/RRG/RRG_02.webp"
       ],
-      "tags": [
-        "C#",
-        "Unity",
-        "Motion Capture"
-      ],
+      "tags": ["Game Design", "Motion Capture", "Unity", "C#"],
       "Status": "In Ontwikkeling",
       "projectRole": "Gameplay Programmer",
       "timeline": "-",

@@ -33,9 +33,7 @@ export default function Header() {
   const { t } = useContext(LanguageContext);
   const isDesktop = useIsDesktop();
 
-  const [showDropdown, setShowDropdown] = useState(false); // desktop: hover-menu
   const [menuOpen, setMenuOpen] = useState(false); // mobiel/tablet: hamburger
-  const triggerDistance = 80;
 
   const isActive = (path) => {
     if (path === "/") {
@@ -48,16 +46,6 @@ export default function Header() {
     window.scrollTo(0, 0);
   };
 
-  // Desktop: menu verschijnt als de muis bovenin komt
-  useEffect(() => {
-    if (!isDesktop) return;
-    const handleMouseMove = (e) => {
-      setShowDropdown(e.clientY < 80 + triggerDistance);
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [isDesktop]);
-
   // Mobiel menu sluiten bij paginawissel, Escape of overschakelen naar desktop
   useEffect(() => {
     setMenuOpen(false);
@@ -65,7 +53,6 @@ export default function Header() {
 
   useEffect(() => {
     if (isDesktop) setMenuOpen(false);
-    else setShowDropdown(false);
   }, [isDesktop]);
 
   useEffect(() => {
@@ -81,10 +68,10 @@ export default function Header() {
       <header className="sticky top-0 z-50 bg-(--surface) border-b border-(--bordercolor)">
         <nav
           className={`relative container mx-auto px-4 flex items-center justify-center ${
-            isDesktop ? "h-20" : "h-16"
+            isDesktop ? "h-21" : "h-16"
           }`}
         >
-          {/* Hamburger (alleen mobiel/tablet) */}
+          {/* Side paneel (alleen mobiel/tablet) */}
           {!isDesktop && (
             <button
               type="button"
@@ -116,7 +103,7 @@ export default function Header() {
           <Link
             to="/"
             onClick={scrollToTop}
-            className="truncate text-lg min-[400px]:text-xl sm:text-3xl md:text-4xl font-bold tracking-wide text-(--accent) hover:opacity-80 transition-opacity"
+            className="whitespace-nowrap px-2 text-lg min-[400px]:text-xl sm:text-3xl md:text-4xl font-bold tracking-wide text-(--accent) hover:opacity-80 transition-opacity"
           >
             Marijn van Veggel
           </Link>
@@ -126,6 +113,30 @@ export default function Header() {
             <LanguageSwitcher />
           </div>
         </nav>
+
+        {/* DESKTOP NAVIGATIE: altijd zichtbaar onder de naam */}
+        {isDesktop && (
+          <div className="border-t border-(--bordercolor)">
+            <ul className="container mx-auto px-4 py-3 flex gap-12 justify-center">
+              {NAV_ITEMS.map(({ to, key }) => (
+                <li key={to}>
+                  <Link
+                    to={to}
+                    onClick={scrollToTop}
+                    aria-current={isActive(to) ? "page" : undefined}
+                    className={`text-lg md:text-xl transition-colors ${
+                      isActive(to)
+                        ? "text-(--accent) font-semibold"
+                        : "text-(--muted) hover:text-(--text)"
+                    }`}
+                  >
+                    {t(key)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </header>
 
       {/* MOBIEL / TABLET MENU */}
@@ -162,35 +173,6 @@ export default function Header() {
         </>
       )}
 
-      {/* DESKTOP DROPDOWN (hover) */}
-      {isDesktop && (
-        <div
-          className={`fixed top-20 left-0 w-full z-40 transition-all duration-300 ${
-            showDropdown
-              ? "opacity-100 translate-y-0 pointer-events-auto"
-              : "opacity-0 -translate-y-4 pointer-events-none"
-          }`}
-        >
-          <div className="bg-(--surface) border-b border-(--bordercolor) shadow-xl">
-            <div className="container mx-auto px-4 py-6 flex gap-12 justify-center">
-              {NAV_ITEMS.map(({ to, key }) => (
-                <Link
-                  key={to}
-                  to={to}
-                  onClick={scrollToTop}
-                  className={`text-lg md:text-xl transition-colors ${
-                    isActive(to)
-                      ? "text-(--accent) font-semibold"
-                      : "text-(--muted) hover:text-(--text)"
-                  }`}
-                >
-                  {t(key)}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }

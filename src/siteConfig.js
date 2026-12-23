@@ -11,9 +11,8 @@ export const siteConfig = {
 
   socials: {
     email: "marijn.v.veggel@gmail.com",
-    github: "https://github.com/rinus124",
+    github: "https://github.com/marinusmanen",
     linkedin: "https://linkedin.com/in/marijn-van-veggel",
-    itch: "https://itch.io/",
   },
 
   aboutLong: `

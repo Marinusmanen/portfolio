@@ -1,7 +1,7 @@
 {
   "nav": {
     "home": "Home",
-    "about": "Over Mij",
+    "about": "Skills & CV",
     "projects": "Projecten",
     "contact": "Contact"
   },
@@ -16,15 +16,18 @@
     "education": {
       "title": "Mijn opleiding en ervaring",
       "text": "Ik ben momenteel derdejaars student XR (Extended Reality) aan het Grafisch Lyceum Utrecht, waar ik me richt op interactieve media en technologie. Tijdens mijn opleiding heb ik ervaring opgedaan met onder andere 3D-modellering, animatie, programmeren en het ontwikkelen van interactieve ervaringen. Ik houd me veel bezig met programmeren in C# voor Unity en C++ voor Unreal Engine en de Arduino IDE. Mijn meeste ervaring ligt bij Unity en C#, terwijl ik daarnaast veel experimenteer met C++ op het gebied van game development, elektronica en microcontrollers. Naast mijn opleiding werk ik aan eigen projecten, waarmee ik mijn technische en creatieve vaardigheden blijf uitbreiden."
-    }
+    },
+    "featuredTitle": "Uitgelichte schoolprojecten",
+    "featuredAll": "Bekijk alle projecten →"
   },
   "footer": {
     "rights": "Alle rechten voorbehouden."
   },
   "about": {
-    "title": "Over mij",
-    "story": "Mijn Verhaal",
-    "long": "Ik ben Marijn van Veggel, een gedreven XR Software Developer student op het Grafisch Lyceum Utrecht, met een passie voor het combineren van technologie en creativiteit. Ik haal er plezier uit om ideeën om te zetten in interactieve ervaringen en technische uitdagingen op te lossen. Met een praktische en nieuwsgierige instelling experimenteer ik graag met nieuwe technieken en zoek ik naar innovatieve manieren om software en hardware samen te brengen. Ik blijf mezelf uitdagen om nieuwe vaardigheden te ontwikkelen en mijn ideeën om te zetten in projecten die mensen kunnen beleven.",
+    "title": "Skills & CV",
+    "intro": "Meer over mij lees je op de homepagina.",
+    "toolsTitle": "Gebruikt in mijn projecten",
+    "toolsText": "Technieken en tools uit mijn school- en eigen projecten, met hoe vaak ze terugkomen.",
     "softSkills": [
       "Samenwerking met designers",
       "Feedback geven & ontvangen + verwerken",
@@ -44,13 +47,34 @@
     "intro": "Interesse in samenwerking of gewoon een vraag? Neem gerust contact op!",
     "direct": "Direct contact",
     "directText": "Stuur me een email en ik reageer zo snel mogelijk.",
+    "codeComment": "Stuur een bericht, ik reageer zo snel mogelijk",
+    "send": "Stuur een email",
+    "copy": "Kopieer adres",
+    "copied": "Gekopieerd!",
     "findOnline": "Vind me online",
+    "findOnlineText": "Bekijk mijn code of connect met mij.",
     "github": "Bekijk mijn code en projecten",
     "linkedin": "Connect met mij",
-    "itch": "Speel mijn games"
+    "topicsTitle": "Praat met me over…",
+    "topics": {
+      "xr": {
+        "title": "XR & Games",
+        "text": "VR-ervaringen en games in Unity en C#, van gameplay tot multiplayer."
+      },
+      "mocap": {
+        "title": "Motion Capture",
+        "text": "Animaties opnemen met het Rokoko-pak en live MoCap in Unity of Unreal Engine."
+      },
+      "hardware": {
+        "title": "Elektronica & Embedded",
+        "text": "Microcontrollers zoals Arduino, ESP32 en Raspberry Pi Pico, en hardware koppelen aan games."
+      }
+    },
+    "outro": "Nog even rondkijken voordat je een bericht stuurt?"
   },
   "projects": {
     "title": "Mijn Projecten",
+    "intro": "Games, VR, motion capture en hardware: van schoolopdracht tot eigen experiment.",
     "tabSchool": "School",
     "tabOwn": "Eigen",
     "notFound": "Project niet gevonden"
@@ -64,7 +88,16 @@
     "unknown": "Onbekend",
     "schoolYear": "Schooljaar",
     "previous": "Vorige",
-    "next": "Volgende"
+    "next": "Volgende",
+    "back": "Alle projecten",
+    "database": {
+      "title": "Database",
+      "hint": "Zo is de database opgebouwd. Klik of hover over een tabel om te zien waar hij mee verbonden is.",
+      "pick": "Kies een tabel om te zien wat hij doet",
+      "flowTitle": "Hoe een ronde door de database gaat",
+      "migrationsTitle": "Migraties",
+      "migrationsText": "Elke wijziging aan de database is een Prisma-migratie. Zo groeide het schema mee met het project."
+    }
   },
   "timeline": {
     "desktopOnly": "Bekijk op desktop om een animatie te bouwen!",
@@ -90,8 +123,8 @@
       "description": "Portfolio van Marijn van Veggel, XR Software Developer: Unity- en C#-projecten, VR, motion capture met Rokoko en embedded systems."
     },
     "about": {
-      "title": "Over mij | Marijn van Veggel",
-      "description": "Leer Marijn van Veggel kennen: XR Software Developer student met een passie voor Unity, motion capture en het combineren van software en hardware."
+      "title": "Skills & CV | Marijn van Veggel",
+      "description": "De skills, tools en het CV van Marijn van Veggel, XR Software Developer: Unity, C#, C++, motion capture en embedded systems."
     },
     "projects": {
       "title": "Projecten | Marijn van Veggel",
@@ -99,7 +132,7 @@
     },
     "contact": {
       "title": "Contact | Marijn van Veggel",
-      "description": "Neem contact op met Marijn van Veggel voor samenwerking of vragen, of vind hem online op GitHub, LinkedIn en itch.io."
+      "description": "Neem contact op met Marijn van Veggel voor samenwerking of vragen, of vind hem online op GitHub en LinkedIn."
     }
   }
 }

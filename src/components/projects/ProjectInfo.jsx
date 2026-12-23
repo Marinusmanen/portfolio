@@ -1,12 +1,22 @@
 import { useContext } from "react";
 import { LanguageContext } from "../Language";
 
+// "git" mag één link zijn of een lijst. Een link naar een branch
+// (.../tree/WebInterface) krijgt de branchnaam in de knop.
+function gitLinks(git) {
+  const list = Array.isArray(git) ? git : git ? [git] : [];
+  return list.map((url) => {
+    const branch = url.match(/\/tree\/([^/?#]+)/)?.[1];
+    return { url, label: branch ? `GitHub · ${decodeURIComponent(branch)}` : "GitHub" };
+  });
+}
+
 export default function ProjectInfo({ project }) {
   const { t } = useContext(LanguageContext);
     const paragraphs = project.description.split("\n\n");
 
   return (
-    <div className="mb-4 border-b border-(--bordercolor) pb-8 ml-4 mr-4">
+    <div className="mb-4 pb-8 ml-4 mr-4">
       {/* Grid layout: 2 columns on desktop, stacks on mobile */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Description - takes 2 columns on desktop */}
@@ -22,7 +32,7 @@ export default function ProjectInfo({ project }) {
         </div>
 
         {/* Project details sidebar */}
-        <div className="h-fit md:self-start">
+        <div className="h-fit md:self-start bg-(--surface) border border-(--bordercolor) rounded-lg p-5">
           <h3 className="text-xl font-semibold mb-4 text-(--text) border-b border-(--bordercolor) pb-2">Details</h3>
 
           <ul className="text-sm space-y-2 text-(--muted)">
@@ -61,15 +71,15 @@ export default function ProjectInfo({ project }) {
           </ul>
 
           {/* Action buttons - shown if links exist */}
-          {(project.git || project.itch) && (
-            <div className="mt-4 flex gap-2 justify-end">
-              {project.git && (
-                <a href={project.git} target="_blank" rel="noopener noreferrer" 
-                   className="px-3 py-2 bg-(--surface) border border-(--bordercolor) rounded-lg 
+          {(gitLinks(project.git).length > 0 || project.itch) && (
+            <div className="mt-4 flex flex-wrap gap-2 justify-end">
+              {gitLinks(project.git).map(({ url, label }) => (
+                <a key={url} href={url} target="_blank" rel="noopener noreferrer"
+                   className="px-3 py-2 bg-(--bg) border border-(--bordercolor) rounded-lg 
                               hover:border-(--accent) text-sm transition-colors">
-                  GitHub
+                  {label}
                 </a>
-              )}
+              ))}
               {project.itch && (
                 <a href={project.itch} target="_blank" rel="noopener noreferrer"
                    className="px-3 py-2 bg-(--accent) text-(--accent-text) rounded-lg 

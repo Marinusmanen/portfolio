@@ -1,14 +1,28 @@
 import { useContext } from "react";
+import { Link } from "react-router-dom";
 import { siteConfig } from "../siteConfig";
 import TimeLineDragger from "../components/UnityTimeLine";
-import { HeroDecor, TraceDivider } from "../components/Decor.jsx";
+import { HeroDecor, HeroGlow, TraceDivider } from "../components/Decor.jsx";
 import { LanguageContext } from "../components/Language";
 import Seo from "../components/Seo";
+import ProjectCard from "../components/ProjectCard";
+import { localizeProject } from "../utils/localizeProject";
+import projectData from "../data/projectdata.json";
+import projectDataEn from "../data/projectdata.en.json";
 import Foto2 from "../pictures/Foto_Portfolio2.webp";
 import Foto3 from "../pictures/Foto_Portfolio3.webp";
 
+// De top 3 schoolprojecten op de homepagina (id's uit projectdata.json).
+// Volgorde hier = volgorde op de pagina.
+const FEATURED_IDS = ["bumpyrush", "medieval-mimicry", "vr-shooter"];
+
 export default function Home() {
-  const { t } = useContext(LanguageContext);
+  const { lang, t } = useContext(LanguageContext);
+
+  const featured = FEATURED_IDS
+    .map((id) => projectData.projects.find((p) => p.id === id))
+    .filter(Boolean)
+    .map((p) => localizeProject(p, lang, projectDataEn));
 
   return (
     <div>
@@ -20,7 +34,7 @@ export default function Home() {
         <HeroDecor />
 
         {/* Decoratieve glow achter foto */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-(--accent) rounded-full blur-3xl opacity-20" />
+        <HeroGlow opacity={0.2} />
 
         {/* Informatie */}
         <div className="container mx-auto flex flex-col items-center text-center relative z-10">
@@ -59,6 +73,29 @@ export default function Home() {
       <div className="container mx-auto mt-8 px-4">
         <TimeLineDragger />
       </div>
+
+      <TraceDivider />
+
+      {/* Top 3 schoolprojecten */}
+      <section className="container mx-auto px-4 py-12">
+        <h2 className="text-3xl font-bold text-(--text) text-center mb-8">
+          {t("home.featuredTitle")}
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featured.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+        <div className="text-center mt-8">
+          <Link
+            to="/projects"
+            onClick={() => window.scrollTo(0, 0)}
+            className="inline-block px-6 py-3 bg-(--accent) text-(--accent-text) rounded-lg font-semibold hover:bg-(--accent-hover) transition-colors"
+          >
+            {t("home.featuredAll")}
+          </Link>
+        </div>
+      </section>
 
       <TraceDivider />
 

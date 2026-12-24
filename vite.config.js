@@ -2,18 +2,11 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-// Zet hier de NAAM van jouw GitHub repository!
-const basePath = '/';
-
 export default defineConfig({
-  plugins: [tailwindcss(), react() ],
-  base: basePath,
-  build: {
-    rollupOptions: {
-      input: {
-        main: 'index.html',
-        '404': 'index.html',
-      },
-    },
+  plugins: [tailwindcss(), react()],
+  base: '/',
+  ssr: {
+    // Mee-bundelen bij de pre-render: dit pakket werkt anders niet in Node
+    noExternal: ['react-syntax-highlighter'],
   },
 });

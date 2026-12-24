@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# pre-render (tijdelijk, tijdens build)
+.ssr-build

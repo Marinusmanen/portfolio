@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [tailwindcss(), react()],
   base: '/',
   ssr: {
-    // Mee-bundelen bij de pre-render: dit pakket werkt anders niet in Node
-    noExternal: ['react-syntax-highlighter'],
+    // Mee-bundelen bij de pre-render: deze pakketten werken anders niet in (oudere) Node
+    noExternal: ['react-syntax-highlighter', 'react-helmet-async'],
   },
 });

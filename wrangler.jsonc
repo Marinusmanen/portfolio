@@ -1,0 +1,15 @@
+// Cloudflare deploy-instellingen. Met dit bestand slaat `wrangler deploy`
+// zijn automatische setup over (die brak de pre-render) en uploadt hij
+// gewoon de map dist/ die `npm run build` heeft gemaakt.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    // /about -> about.html, /projects/oasis -> projects/oasis.html
+    "html_handling": "auto-trailing-slash",
+    // Onbekende adressen: 404.html met een echte 404-status
+    "not_found_handling": "404-page"
+  }
+}
